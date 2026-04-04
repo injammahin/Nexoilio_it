@@ -5,7 +5,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Ambala IT | @yield('title')</title>
+    <title>packet_360 IT | @yield('title')</title>
+    <link rel="shortcut icon" href="{{ asset('/img/logos/packet_360it_icon.png') }}"
+        alt="packet_360 scientific fav icon" />
 
 
     <!-- CSS files -->

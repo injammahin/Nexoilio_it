@@ -46,6 +46,7 @@ class HomeController extends Controller
         $partners = Partner::all();
         $reviews = Review::all();
         $technologies = Technology::all();
+        $latestGallery = Media::latest()->take(5)->get();
         $video = Slider::where('is_video', true)->first();
         // Fetch first 6 gallery images
         $galleryImages = Media::where('type', 'gallery')->take(6)->get(); // Replace 'type' and conditions as needed
@@ -53,7 +54,7 @@ class HomeController extends Controller
         // Fetch 3 latest blogs
         $blogs = Blog::orderBy('created_at', 'desc')->take(3)->get();
 
-        return view('frontend.welcome', compact('sliders', 'aboutContent', 'services', 'partners', 'reviews', 'technologies', 'galleryImages', 'blogs','video'));
+        return view('frontend.welcome', compact('sliders', 'aboutContent', 'services','latestGallery', 'partners', 'reviews', 'technologies', 'galleryImages', 'blogs','video'));
     }
     public function manageModules()
     {

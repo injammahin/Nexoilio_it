@@ -2,271 +2,191 @@
 @section('title', 'Contact')
 
 @section('content')
+
+    <!-- ================= BANNER ================= -->
     <div class="banner-section">
         <div class="banner-wrapper">
             <img src="{{ $settings && $settings->contact_banner ? asset($settings->contact_banner) : asset('/img/placeholder/Placeholder image-banner.webp') }}"
                 alt="Contact Banner" class="img-fluid">
             <div class="banner-overlay">
                 <div class="banner-text">
-                    <h1>Welcome to Nexolio IT</h1>
-                    <p>Innovative Solutions for a Digital World</p>
+                    <h1>Let’s Build Something Powerful</h1>
+                    <p>We’re ready when you are</p>
                 </div>
             </div>
         </div>
     </div>
 
+    <!-- ================= CONTACT FORM ================= -->
+    <section class="contact-premium-section">
+        <div class="container">
 
-    <section class="container">
-        @if (session('success'))
-            <div class="alert alert-success">
-                {{ session('success') }}
-            </div>
-        @endif
-
-        <div class="bg-white top ambala-section">
-            <div class="row mt-n4">
-                <!-- Card 1: Visit Our Office -->
-                <div class="col-lg-4 col-md-6 mt-4">
-                    <div class="card card-style07 py-2-8 px-1-6 bg-white wow fadeInUp card-equal-height"
-                        data-wow-delay=".2s" style=" height: 300px!important;">
-                        <div class="card-body d-flex flex-column justify-content-center">
-                            <div class="title-box mb-4">
-                                <i class="fas fa-map-marker-alt"></i>
-                                <div class="box-circle-large"></div>
-                                <div class="box-circle-small"></div>
-                            </div>
-                            <p class="mb-3 text-center">Visit Our Office</p>
-                            <p class="mb-0 w-100 text-center">Mirpur-12</p>
-                            <p class="mb-0 w-100 text-center">Eastern Housing,block H</p>
-                            <p class="mb-0 w-100 text-center">Dhaka, Bangladesh</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 2: Let's Talk -->
-                <div class="col-lg-4 col-md-6 mt-4">
-                    <div class="card card-style07 py-2-8 px-1-6 bg-white wow fadeInUp card-equal-height"
-                        data-wow-delay=".4s">
-                        <div class="card-body d-flex flex-column justify-content-center">
-                            <div class="title-box mb-4">
-                                <i class="fas fa-comments"></i>
-                                <div class="box-circle-large"></div>
-                                <div class="box-circle-small"></div>
-                            </div>
-                            <p class="mb-3 text-center">Let's Talk</p>
-                            <p class="mb-0 w-100 text-center">Phone: +8801978675507</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 3: E-mail Us -->
-                <div class="col-lg-4 col-md-12 mt-4">
-                    <div class="card card-style07 py-2-8 px-1-6 bg-white wow fadeInUp card-equal-height"
-                        data-wow-delay=".6s">
-                        <div class="card-body d-flex flex-column justify-content-center">
-                            <div class="title-box mb-4">
-                                <i class="fas fa-envelope"></i>
-                                <div class="box-circle-large"></div>
-                                <div class="box-circle-small"></div>
-                            </div>
-                            <p class="mb-3 text-center">E-mail Us</p>
-                            <p class="mb-0 w-100 text-center">Nexolioit@gmail.com</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-
-        <div class="row justify-content-center ambala-section">
-            <div class="col-12 col-lg-10 wow fadeIn">
-
-                <h3 class=" pt-0 pb-3 ambala_heading text-center">Get in Touch</h3>
-                <p class="ambala_sub_heading mx-auto mb-0 pb-5">We're reachable via email and phone, and you can also
-                    inquire
-                    about our services using our
-                    contact form.
-
-
-
-                    Visit Our Office
-                </p>
-
-                {{-- @if (session('success'))
-                <div class="alert alert-success">
+            @if (session('success'))
+                <div class="alert alert-success text-center">
                     {{ session('success') }}
                 </div>
-                @endif --}}
+            @endif
 
-                <form action="{{ route('frontend.contact.store') }}" method="POST">
-                    @csrf
-                    <div class="row">
-                        <!-- Name Field -->
-                        <div class="form-group col-lg-6 col-md-6">
-                            <label for="name">Your Name <span class="text-danger">*</span></label>
-                            <input class="form-control" id="name" type="text" name="name" placeholder="Your name here"
-                                required>
-                        </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
 
-                        <!-- Email Field -->
-                        <div class="form-group col-lg-6 col-md-6">
-                            <label for="email">Your Email <span class="text-danger">*</span></label>
-                            <input class="form-control" type="email" name="email" placeholder="Your email here" required>
-                        </div>
+                    <div class="contact-glass-card wow fadeInUp">
+
+                        <h3 class="packet_360_heading text-center mb-3">
+                            Get in Touch
+                        </h3>
+
+                        <p class="packet_360_sub_heading text-center mb-4">
+                            Tell us about your project — we’ll take care of the rest
+                        </p>
+
+                        <form action="{{ route('frontend.contact.store') }}" method="POST">
+                            @csrf
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label>Your Name *</label>
+                                    <input class="form-control" type="text" name="name" required>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label>Your Email *</label>
+                                    <input class="form-control" type="email" name="email" required>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label>Subject *</label>
+                                <input class="form-control" type="text" name="subject" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label>Message *</label>
+                                <textarea class="form-control" rows="4" name="message" required></textarea>
+                            </div>
+
+                            <div class="mt-3">
+                                {!! NoCaptcha::display() !!}
+                            </div>
+
+                            <button type="submit" class="butn w-100 mt-4">
+                                Send Message
+                            </button>
+                        </form>
+
                     </div>
-                    <!-- Subject Field -->
-                    <div class="form-group">
-                        <label for="subject">Your Subject <span class="text-danger">*</span></label>
-                        <input class="form-control" type="text" name="subject" placeholder="Your subject here" required>
-                    </div>
-
-                    <!-- Message Field -->
-                    <div class="form-group">
-                        <label for="message">Message <span class="text-danger">*</span></label>
-                        <textarea class="form-control" id="message" name="message" rows="4" placeholder="Your message here"
-                            required></textarea>
-                    </div>
-
-                    <!-- Math CAPTCHA -->
-                    @php
-                        $num1 = rand(1, 9);
-                        $num2 = rand(1, 9);
-                        session(['captcha_sum' => $num1 + $num2]); // Store the sum in session
-                    @endphp
-
-                    <div class="form-group">
-                        <label for="captcha">What is {{ $num1 }} + {{ $num2 }}? <span class="text-danger">*</span></label>
-                        <input type="text" name="captcha" id="captcha" class="form-control" placeholder="Enter the sum"
-                            required>
-                        @if ($errors->has('captcha'))
-                            <span class="text-danger">{{ $errors->first('captcha') }}</span>
-                        @endif
-                    </div>
-
-                    <!-- Submit Button -->
-                    <button type="submit" class="butn mt-3">Submit</button>
-                </form>
-                <!-- end form here -->
+                </div>
             </div>
+
+        </div>
+
+        {!! NoCaptcha::renderJs() !!}
+    </section>
+
+    <!-- ================= FULL WIDTH MAP ================= -->
+    <section class="map-full-section">
+
+        <!-- MAP -->
+        <iframe src="https://www.google.com/maps?q=Arshinagar%20Mohammadpur%20Bosila%20Dhaka&output=embed" loading="lazy"
+            allowfullscreen>
+        </iframe>
+
+        <!-- FLOATING INFO CARD -->
+        <div class="map-info-card wow fadeInUp">
+            <h4>Visit Our Office</h4>
+            <p>📍 Paket360, Arshinagar, Mohammadpur, Bosila, Dhaka</p>
+            <p><strong>Email:</strong> packet_360it@gmail.com</p>
+            <p><strong>Phone:</strong> +880 1978 675507</p>
         </div>
 
     </section>
 
-
 @endsection
-
-@section('scripts')
-    <script>
-        // Hide the success message after 3 seconds
-        document.addEventListener('DOMContentLoaded', function () {
-            const successAlert = document.querySelector('.alert-success');
-            if (successAlert) {
-                setTimeout(() => {
-                    successAlert.style.transition = 'opacity 0.5s ease';
-                    successAlert.style.opacity = '0';
-                    setTimeout(() => successAlert.remove(), 500);
-                }, 3000); // 3000ms = 3 seconds
-            }
-        });
-    </script>
-@endsection
-
 <style>
-    .card-style07 {
-        background: linear-gradient(-45deg, #0161b069, rgb(5 165 81 / 0%)) !important;
-        transition: transform 0.3s ease, background 0.3s ease;
+    /* ================= CONTACT SECTION ================= */
+    .contact-premium-section {
+        padding: 90px 0;
+        /* background:
+            radial-gradient(circle at 20% 0%, rgba(199, 90, 28, 0.08), transparent 40%),
+            linear-gradient(180deg, #ffffff, #f4f7fb); */
     }
 
-    .card-style07:hover {
-        background: linear-gradient(-45deg, #c1121e, rgb(19, 20, 20)) !important;
-        transform: translateY(-10px);
+    /* ================= GLASS FORM CARD ================= */
+    .contact-glass-card {
+        background: rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(16px);
+        border-radius: 24px;
+        padding: 50px;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.12);
     }
 
-    .card-style07 i {
-        color: #c1121f !important;
-        transition: color 0.3s ease;
+    /* FORM */
+    .contact-glass-card label {
+        font-weight: 600;
+        font-size: 0.9rem;
     }
 
-    .card-style07:hover i {
-        color: #ffffff !important;
+    .form-control {
+        border-radius: 10px;
     }
 
-    .card-style07:hover p {
-        color: #ffffff !important;
+    .form-control:focus {
+        border-color: #c75a1c;
+        box-shadow: 0 0 0 2px rgba(199, 90, 28, 0.15);
     }
 
-
-    .card-body {
-        padding: 1rem;
-        background-color: rgba(255, 255, 255, 0);
-    }
-
-    .quform-element label {
-        font-weight: bold;
-        color: #d30b0b;
-    }
-
-    .quform-submit-inner .butn {
-        background-color: #d30b0b;
-        color: #ffffff;
-        transition: background-color 0.3s ease;
-    }
-
-    .quform-submit-inner .butn:hover {
-        background-color: #c1121f;
-        color: #ffffff;
-    }
-
-    .card-body {
-        padding: 1rem;
-        background-color: #f8f9fa00 !important;
-    }
-
-    /* Additional styles to improve mobile responsiveness */
-    .text-center {
-        text-align: center !important;
-    }
-
-    .w-100 {
-        width: 100% !important;
-    }
-
-    z @media (max-width: 767px) {
-        .section-heading {
-            font-size: 1.5rem;
-        }
-
-        .quform-elements .form-group label {
-            font-size: 0.9rem;
-        }
-
-        .card-style07 {
-            padding: 1rem !important;
-        }
-
-        .text-center {
-            text-align: center !important;
-        }
-    }
-
-    .row.justify-content-center {
-        display: flex !important;
-        justify-content: center !important;
-        align-items: center !important;
-    }
-
-    .card-equal-height {
-        min-height: 300px !important;
-        /* You can adjust this value as needed */
-    }
-
-    .card-style07 .title-box {
+    /* ================= MAP SECTION ================= */
+    .map-full-section {
         position: relative;
-        padding: 19px 0;
-        font-size: 60px;
-        line-height: 1;
-        width: 1em !important;
-        margin-left: auto;
-        margin-right: auto;
+        width: 100%;
+        height: 520px;
+        margin-top: 80px;
+    }
+
+    .map-full-section iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+        /* filter: grayscale(100%) contrast(1.05); */
+    }
+
+    /* ================= FLOATING INFO CARD ================= */
+    .map-info-card {
+        position: absolute;
+        right: 6%;
+        bottom: 12%;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(12px);
+        border-radius: 18px;
+        padding: 28px 32px;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+        max-width: 360px;
+    }
+
+    .map-info-card h4 {
+        margin-bottom: 10px;
+        font-weight: 700;
+    }
+
+    .map-info-card p {
+        font-size: 0.95rem;
+        margin-bottom: 6px;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 768px) {
+        .contact-glass-card {
+            padding: 32px;
+        }
+
+        .map-full-section {
+            height: 420px;
+        }
+
+        .map-info-card {
+            position: static;
+            margin: -60px auto 0;
+            max-width: 90%;
+        }
     }
 </style>

@@ -196,6 +196,7 @@ return [
         App\Providers\EventServiceProvider::class,
         App\Providers\RouteServiceProvider::class,
         App\Providers\ViewServiceProvider::class,
+        Anhskohbo\NoCaptcha\NoCaptchaServiceProvider::class,
 
     ],
 
@@ -211,6 +212,8 @@ return [
     */
 
     'aliases' => Facade::defaultAliases()->merge([
+        'Captcha' => Anhskohbo\NoCaptcha\Facades\NoCaptcha::class,
+
         // 'ExampleClass' => App\Example\ExampleClass::class,
 // 'Location' => Stevebauman\Location\Facades\Location::class,
 

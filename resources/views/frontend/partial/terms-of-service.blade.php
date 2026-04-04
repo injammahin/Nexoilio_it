@@ -15,7 +15,7 @@
                             <hr>
 
                             <p>
-                                We are Ambala IT ("Company," "we," "us," "our"), a company registered in Bangladesh at
+                                We are packet_360 IT ("Company," "we," "us," "our"), a company registered in Bangladesh at
                                 House-67,
                                 Block-Ka, Piciculture Housing Society, Shyamoli, Dhaka 1207.
                             </p>
@@ -23,13 +23,13 @@
                                 These Legal Terms constitute a legally binding agreement made between you, whether
                                 personally or
                                 on behalf of an
-                                entity ("you"), and Ambala IT, concerning your access to and use of the Services.
+                                entity ("you"), and packet_360 IT, concerning your access to and use of the Services.
                             </p>
                             <p>
                                 hese Legal Terms constitute a legally binding agreement made between you, whether personally
                                 or
                                 on
-                                behalf of an entity ("you"), and Ambala IT, concerning your access to and use of the
+                                behalf of an entity ("you"), and packet_360 IT, concerning your access to and use of the
                                 Services.
                                 You agree
                                 that by accessing the Services, you have read, understood, and agreed to be bound by all of
@@ -124,7 +124,7 @@
                                 download or
                                 print portions of the Content for your internal business purposes. For any other use of the
                                 services,
-                                Content, or Marks, please contact us at contact@ambalait.com. We reserve all rights not
+                                Content, or Marks, please contact us at contact@packet_360it.com. We reserve all rights not
                                 expressly
                                 granted to you.</p>
                             <p>Any breach of these intellectual property rights will constitute a material breach of our
@@ -302,7 +302,8 @@
 
                             <h3 id="governing-law" class="mt-5">12. Governing Law</h3>
                             <p>
-                                These Legal Terms shall be governed by and defined following the laws of Bangladesh. Ambala
+                                These Legal Terms shall be governed by and defined following the laws of Bangladesh.
+                                packet_360
                                 IT
                                 and
                                 you irrevocably consent that the courts of Bangladesh shall have exclusive jurisdiction to
@@ -314,7 +315,7 @@
                             <p>
                                 You agree to irrevocably submit all disputes related to these Legal Terms or the legal
                                 relationship
-                                established by these Legal Terms to the jurisdiction of the Bangladesh courts. Ambala IT
+                                established by these Legal Terms to the jurisdiction of the Bangladesh courts. packet_360 IT
                                 shall
                                 also
                                 maintain the right to bring proceedings as to the substance of the matter in the courts of
@@ -447,11 +448,11 @@
 
                             </p>
                             <p>
-                                Ambala IT <br>
+                                packet_360 IT <br>
                                 House-67, Block-Ka, Piciculture Housing Society, Shyamoli <br>
                                 Dhaka-1207, Bangladesh <br>
                                 Phone: 01708408686 <br>
-                                Email: <a href="mailto:contact@ambalait.com">contact@ambalait.com</a>
+                                Email: <a href="mailto:contact@packet_360it.com">contact@packet_360it.com</a>
                             </p>
                         </div>
                     </div>

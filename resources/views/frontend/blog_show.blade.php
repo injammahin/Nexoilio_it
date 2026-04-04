@@ -11,9 +11,10 @@
 
 
                         <div class="blog-post-img">
-                            <img src="{{ asset('media/blogs/' . $blog->image) }}" alt="{{ $blog->title }}" class="img-fluid">
+                            <img src="{{ asset('media/blogs/' . $blog->image) }}" alt="{{ $blog->title }}"
+                                class="img-fluid">
                         </div>
-                        <h3 class="ambala_heading mt-3">{{ $blog->title }}</h3>
+                        <h3 class="packet_360_heading mt-3">{{ $blog->title }}</h3>
                         <div class=" custom_paragraph blog-content ">
                             {!! $blog->content !!}
                         </div>
@@ -75,8 +76,8 @@
                             @foreach ($recentBlogs as $recentBlog)
                                 <div class="d-flex mb-1-6">
                                     <div class="flex-shrink-0 me-3">
-                                        <img src="{{ asset('media/blogs/' . $recentBlog->image) }}" alt="..."
-                                            class="rounded" style="width: 60px; height: 60px;">
+                                        <img src="{{ asset('media/blogs/' . $recentBlog->image) }}" alt="..." class="rounded"
+                                            style="width: 60px; height: 60px;">
                                     </div>
                                     <div class="flex-grow-1">
                                         <h4 class="h6 mb-1"><a

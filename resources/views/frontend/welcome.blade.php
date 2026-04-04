@@ -1,789 +1,1266 @@
 @extends('frontend.app')
-@section('title', 'Welcome to Ambala IT')
+@section('title', 'Welcome to packet_360 IT')
 @section('content')
- <div class=" main-wrapper bg-white">
-    <div class="position-relative min-vh-100 d-flex align-items-center justify-content-center text-center bg-gradient" style="background: linear-gradient(135deg, #0d47a1, #1976d2, #42a5f5); overflow:hidden;">
+  <div class=" main-wrapper bg-white">
+    <section class="hero-video overflow-hidden">
 
-    <!-- Floating animated shapes -->
-    <div class="position-absolute top-0 start-0 bg-info rounded-circle opacity-25" style="width:200px; height:200px; animation: float 6s ease-in-out infinite;"></div>
-    <div class="position-absolute bottom-0 end-0 bg-primary rounded-circle opacity-25" style="width:300px; height:300px; animation: float 8s ease-in-out infinite;"></div>
+      <!-- VIDEO BACKGROUND -->
+      <div class="video-wrap">
+        <video autoplay muted loop playsinline>
+          <source src="https://assets.codepen.io/319606/tactus-waves-hero-sm.mp4" type="video/mp4">
+        </video>
+      </div>
 
-    <div class="container text-white position-relative">
-        <h1 class="display-3 fw-bold mb-3 animate__animated animate__fadeInDown">
-<h1 class="display-3 fw-bold mb-3 rp_heading_home text-animation">
-  <span>W</span><span>e</span><span>l</span><span>c</span><span>o</span><span>m</span><span>e</span>
-  <span>&nbsp;</span>
-  <span>t</span><span>o</span>
-  <span>&nbsp;</span>
-  <span>N</span><span>e</span><span>x</span><span>t</span><span>O</span><span>l</span><span>i</span><span>o</span>
-  <span>&nbsp;</span>
-  <span>I</span><span>T</span>
-</h1>
+      <!-- GLASS LIGHT -->
+      <div class="glass-light"></div>
 
-<canvas id="particles"></canvas>
+      <!-- DARK OVERLAY -->
+      <div class="hero-overlay"></div>
 
-@section('scripts')
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-  const letters = document.querySelectorAll(".text-animation span");
-  gsap.set(".text-animation", { perspective: 1200 });
+      <!-- CENTER CONTENT -->
+      <div class="hero-center">
+        <h1 class="hero-title glass-wrapper">
+          <span class="text-solid">
+            Precision <span class="accent-orange">Packaging</span><br>
+            Built to <span class="accent-white">Protect & Perform</span>
+          </span>
 
-  // Initial scatter
-  gsap.set(letters, {
-    x: () => gsap.utils.random(-800, 800),
-    y: () => gsap.utils.random(-500, 500),
-    z: () => gsap.utils.random(-600, 600),
-    rotationX: () => gsap.utils.random(-1080, 1080),
-    rotationY: () => gsap.utils.random(-1080, 1080),
-    rotationZ: () => gsap.utils.random(-1080, 1080),
-    scale: 0,
-    opacity: 0
-  });
-
-  const tl = gsap.timeline({
-    repeat: -1,
-    repeatDelay: 1.5,
-    yoyo: true
-  });
-
-  // Animate letters regrouping
-  tl.to(letters, {
-    x: 0,
-    y: 0,
-    z: 0,
-    scale: 1,
-    opacity: 1,
-    rotationX: 0,
-    rotationY: 0,
-    rotationZ: 0,
-    ease: "back.out(2)", 
-    duration: 1.2,
-    stagger: {
-      amount: 1.5,
-      from: "center",
-      grid: "auto"
-    }
-  });
-
-  // Glow + flicker pulse
-  tl.to(letters, {
-    textShadow: "0 0 20px #5677965c, 0 0 40px #5677965c",
-    color: "white",
-    duration: 0.3,
-    stagger: {
-      amount: 1,
-      from: "edges"
-    },
-    repeat: 2,
-    yoyo: true
-  }, "-=1");
-
-  // Hover → bullet-time effect
-  const heading = document.querySelector(".text-animation");
-  heading.addEventListener("mouseenter", () => tl.timeScale(0.2));
-  heading.addEventListener("mouseleave", () => tl.timeScale(1));
-
-  // Particle system
-  const canvas = document.getElementById("particles");
-  const ctx = canvas.getContext("2d");
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-  let particles = [];
-
-  function Particle(x, y) {
-    this.x = x;
-    this.y = y;
-    this.size = Math.random() * 3 + 1;
-    this.speedX = gsap.utils.random(-2, 2);
-    this.speedY = gsap.utils.random(-2, 2);
-    this.alpha = 1;
-  }
-
-  Particle.prototype.update = function() {
-    this.x += this.speedX;
-    this.y += this.speedY;
-    this.alpha -= 0.02;
-  };
-
-  Particle.prototype.draw = function() {
-    ctx.fillStyle = `rgba(66,165,245,${this.alpha})`;
-    ctx.beginPath();
-    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-    ctx.fill();
-  };
-
-  function handleParticles() {
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-    particles.forEach((p, i) => {
-      p.update();
-      p.draw();
-      if (p.alpha <= 0) particles.splice(i, 1);
-    });
-    requestAnimationFrame(handleParticles);
-  }
-
-  // Trigger particle burst when regroup happens
-  tl.eventCallback("onComplete", () => {
-    const rect = heading.getBoundingClientRect();
-    const centerX = rect.left + rect.width / 2;
-    const centerY = rect.top + rect.height / 2;
-    for (let i = 0; i < 80; i++) {
-      particles.push(new Particle(centerX, centerY));
-    }
-  });
-
-  handleParticles();
-});
-</script>
-@endsection
-
-<style>
-.text-animation {
-  display: inline-block;
-  perspective: 1200px;
-  position: relative;
-  z-index: 2;
-}
-.text-animation span {
-  display: inline-block;
-  font-size: clamp(2rem, 6vw, 5rem);
-  font-weight: 900;
-    background-image: linear-gradient(-225deg, #0f4c84 0%, #05ac4e 29%, #0f4c84 67%, rgb(128 130 133) 100%);
-  background-size: 300% 300%;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: gradientShift 5s ease infinite;
-}
-@keyframes gradientShift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-canvas#particles {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 1;
-  pointer-events: none;
-}
-
-</style>
+          <span class="text-glass">
+            Precision <span class="accent-orange">Packaging</span><br>
+            Built to <span class="accent-white">Protect & Perform</span>
+          </span>
         </h1>
-        <p class="d-flex justify-content-center lead mb-4 animate__animated animate__fadeInUp">
-            Driving Innovation with Smart IT Solutions, Software Development & Digital Growth
+
+        <p class="hero-subtitle">
+          High-strength, customizable packaging solutions designed for
+          modern logistics and premium brands.
         </p>
 
-        <!-- CTA Buttons -->
-        <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center animate__animated animate__fadeInUp">
-            <a href="{{ route('frontend.contract_us') }}" class="btn butn btn-outline-light btn-lg fw-semibold shadow-lg">
-                📩 Contact Us
-            </a>
+        <a href="{{ route('frontend.contract_us') }}" class="btn btn-hero rounded-pill px-5 py-3">
+          Request a Quote
+        </a>
+      </div>
+
+      <!-- PACKET FOLD CURVE -->
+      <div class="hero-curve">
+        <svg viewBox="0 0 1440 200" preserveAspectRatio="none">
+          <path id="curvePath"
+            d="M0,0
+                                                                                                                                                                           C240,150 480,200 720,150
+                                                                                                                                                                           960,100 1200,180 1440,140
+                                                                                                                                                                           L1440,200 L0,200 Z">
+          </path>
+        </svg>
+      </div>
+
+    </section>
+    <style>
+      :root {
+        --orange: #C75A1C;
+        --black: #0E0E0E;
+      }
+
+      /* HERO */
+      .hero-video {
+        position: relative;
+        height: 100vh;
+        background: var(--black);
+        overflow: hidden;
+      }
+
+      /* VIDEO */
+      .video-wrap {
+        position: absolute;
+        inset: 0;
+      }
+
+      .video-wrap video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform: rotate(180deg) scale(1.1);
+        animation: videoDrift 18s ease-in-out infinite;
+      }
+
+      @keyframes videoDrift {
+        0% {
+          transform: rotate(180deg) scale(1.1) translateY(0);
+        }
+
+        50% {
+          transform: rotate(180deg) scale(1.15) translateY(-40px);
+        }
+
+        100% {
+          transform: rotate(180deg) scale(1.1) translateY(0);
+        }
+      }
+
+      /* OVERLAY */
+      .hero-overlay {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(to bottom,
+            rgba(0, 0, 0, 0.25),
+            rgba(0, 0, 0, 0.95));
+        z-index: 2;
+      }
+
+      /* GLASS LIGHT SWEEP */
+      .glass-light {
+        position: absolute;
+        inset: -50%;
+        background: radial-gradient(circle,
+            rgba(255, 255, 255, 0.18),
+            transparent 60%);
+        animation: glassSweep 10s linear infinite;
+        z-index: 1;
+      }
+
+      @keyframes glassSweep {
+        0% {
+          transform: translateX(-30%) rotate(0deg);
+        }
+
+        100% {
+          transform: translateX(30%) rotate(360deg);
+        }
+      }
+
+      /* CENTER CONTENT */
+      .hero-center {
+        position: relative;
+        z-index: 4;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 0 20px;
+      }
+
+      /* GLASS TEXT */
+      .glass-wrapper {
+        position: relative;
+      }
+
+      .text-solid {
+        color: #fff;
+        position: relative;
+        z-index: 2;
+      }
+
+      /* TRUE GLASS */
+      .text-glass {
+        position: absolute;
+        inset: 0;
+        color: transparent;
+        background: linear-gradient(120deg,
+            rgba(255, 255, 255, 0.9),
+            rgba(255, 255, 255, 0.1),
+            rgba(255, 255, 255, 0.9));
+        -webkit-background-clip: text;
+        background-clip: text;
+        filter: blur(1px);
+        mix-blend-mode: screen;
+        animation: glassShimmer 4s ease-in-out infinite;
+        z-index: 3;
+      }
+
+      @keyframes glassShimmer {
+        0% {
+          background-position: 0% 50%;
+        }
+
+        50% {
+          background-position: 100% 50%;
+        }
+
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      /* TEXT */
+      .hero-title {
+        font-size: clamp(3rem, 6vw, 4.8rem);
+        line-height: 1.05;
+        font-weight: 900;
+        margin-bottom: 30px;
+      }
+
+      .hero-subtitle {
+        max-width: 700px;
+        font-size: 1.15rem;
+        color: #ddd;
+        margin-bottom: 40px;
+      }
+
+      .accent-orange {
+        color: var(--orange);
+      }
+
+      .accent-white {
+        color: #fff;
+      }
+
+      /* BUTTON */
+      .btn-hero {
+        background: var(--orange);
+        color: #fff;
+        font-weight: 600;
+        border: none;
+        box-shadow: 0 30px 80px rgba(199, 90, 28, 0.45);
+      }
+
+      .btn-hero:hover {
+        background: #a94a16;
+      }
+
+      /* CURVE */
+      .hero-curve {
+        position: absolute;
+        bottom: 25px;
+        width: 100%;
+        height: 200px;
+        z-index: 5;
+      }
+
+      @media (max-width: 1440px) {
+        .hero-curve {
+          bottom: -42px;
+          height: 220px;
+        }
+      }
+
+      @media (max-width: 991px) {
+        .hero-curve {
+          bottom: -6px;
+          height: 140px;
+        }
+      }
+
+      .hero-curve path {
+        fill: #f3eff0;
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 768px) {
+        .hero-title {
+          font-size: 11.5vw;
+        }
+      }
+    </style>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+
+        const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
+
+        tl.from(".hero-title", {
+          opacity: 0,
+          scale: 0.85,
+          duration: 1.4
+        })
+          .from(".hero-subtitle", {
+            opacity: 0,
+            y: 40,
+            duration: 1
+          }, "-=0.8")
+          .from(".btn-hero", {
+            opacity: 0,
+            y: 30,
+            scale: 0.9,
+            duration: 0.8
+          }, "-=0.6")
+          .from("#curvePath", {
+            y: 80,
+            duration: 1.6,
+            ease: "elastic.out(1,0.6)"
+          }, "-=1");
+
+      });
+    </script>
+
+
+    <div class="container">
+
+      <!-- About Section -->
+      <div class="about top packet_360-section " data-aos="fade-up" data-aos-duration="1000">
+        <div>
+          <div class="row align-items-center">
+
+            <!-- Text Column -->
+            <div class="col-lg-6 col-md-12 font">
+              <div>
+                <div class="wow fadeInUp" data-wow-delay=".1s">
+                  {{-- <span class="custom_heading">About packet_360 IT</span> --}}
+                </div>
+                <h3 class="rp_heading handwritten-heading" style="text-align:left;">
+                  Why Paket <span class="handwritten-360">360</span>
+                </h3>
+                <!-- Check if 'about_text' is available -->
+                @if (!empty($aboutContent) && !empty($aboutContent->about_text))
+                  <div class="rp_paragraph">
+                    {!! $aboutContent->about_text !!}
+                  </div>
+                @else
+                  <div class="packet_360_paragraph">
+                    <p class="packet_360_paragraph mb-4">
+                      No content available at the moment.
+                    </p>
+                  </div>
+                @endif
+              </div>
+            </div>
+
+            <!-- Image Column -->
+            <div class="col-lg-6 text-end pb-3 pb-lg-0 wow fadeInRight order-1 order-lg-2">
+              @if(!empty($aboutContent) && !empty($aboutContent->about_image))
+                <img src="{{ asset('uploads/about/' . $aboutContent->about_image) }}" alt="About Image"
+                  class="img-fluid rounded vision-mission-img ">
+              @else
+                <img src="{{ asset('/img/placeholder/Placeholder image.webp') }}" alt="Placeholder Image"
+                  class="img-fluid rounded vision-mission-img ">
+              @endif
+            </div>
+
+          </div>
         </div>
-    </div>
+      </div>
+      <style>
+        /* Handwritten font (Google Font) */
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
 
-    <!-- Floating tech icons -->
-    <div class="position-absolute top-50 start-0 translate-middle-y text-info opacity-50 display-3" style="animation: spin-slow 20s linear infinite;">⚙️</div>
-    <div class="position-absolute bottom-25 end-0 text-white opacity-50 display-4" style="animation: bounce 3s infinite;">💻</div>
-    <div class="position-absolute top-25 end-25 text-light opacity-50 display-3" style="animation: pulse 2s infinite;">🌐</div>
-    </div>
+        .handwritten-heading {
+          font-size: 2.6rem;
+          font-weight: 800;
+          color: #111;
+        }
 
-        <div class="container">
-           
-                <!-- About Section -->
-                <div class="about top ambala-section " data-aos="fade-up" data-aos-duration="1000">
-                    <div>
-                        <div class="row align-items-center">
-                
-                            <!-- Text Column -->
-                            <div class="col-lg-6 col-md-12 font">
-                                <div>
-                                    <div class="wow fadeInUp" data-wow-delay=".1s">
-                                        {{-- <span class="custom_heading">About Ambala IT</span> --}}
-                                    </div>
-                                    <h3 class="rp_heading text-nowrap" style="text-align: left !important;">Why Choose us</h3>
-                                    <!-- Check if 'about_text' is available -->
-                                    @if (!empty($aboutContent) && !empty($aboutContent->about_text))
-                                        <div class="rp_paragraph">
-                                            {!! $aboutContent->about_text !!}
-                                        </div>
-                                    @else
-                                        <div class="ambala_paragraph">
-                                            <p class="ambala_paragraph mb-4">
-                                                No content available at the moment.
-                                            </p>
-                                        </div>
-                                    @endif
-                                </div>
-                            </div>
-                
-                            <!-- Image Column -->
-                            <div class="image-column col-md-6 col-sm-12">
-                                <div class="inner-column parallax-image">
-                                    <div class="image">
-                                        <img src="{{ asset('/img/home/Untitled design (2).png') }}" alt="About Us Image" class="about-img spinning-image">
-                                    </div>
-                                </div>
-                            </div>
-                         
-                        </div>
-                    </div>
-                </div>
-                <script>
-                    document.addEventListener('DOMContentLoaded', function () {
-                   const observerOptions = {
-                       threshold: 0.1
-                   };
-               
-                   const fadeInObserver = new IntersectionObserver((entries) => {
-                       entries.forEach(entry => {
-                           if (entry.isIntersecting) {
-                               entry.target.classList.add('visible');
-                           } else {
-                               entry.target.classList.remove('visible');
-                           }
-                       });
-                   }, observerOptions);
-               
-                   const contentColumn = document.querySelector('.fade-in-left');
-                   const imageColumn = document.querySelector('.parallax-image');
-               
-                   if (contentColumn) {
-                       fadeInObserver.observe(contentColumn);
-                   }
-               
-                   if (imageColumn) {
-                       fadeInObserver.observe(imageColumn);
-                   }
-               
-                   // Parallax effect for the image
-                   window.addEventListener('scroll', function () {
-                       const scrollY = window.scrollY || window.pageYOffset;
-                       const image = document.querySelector('.parallax-image img');
-               
-                       if (image) {
-                           const parallaxFactor = 0.1; // Adjust this to make the effect stronger or weaker.
-                           image.style.transform = `translateY(${scrollY * parallaxFactor}px)`;
-                       }
-                   });
-                   });
-                </script>
-<section class="products-section py-5">
-    <div class="container text-center">
-        <h3 class="rp_heading fw-bold mb-4 ">🚀 Explore Our Services</h3>
-        <p class="ambala_sub_heading text-muted mb-5">
+        /* Handwritten 360 */
+        .handwritten-360 {
+          font-family: 'Pacifico', cursive;
+          font-weight: 400;
+          font-size: 2.8rem;
+          color: #C75A1C;
+          display: inline-block;
+          margin-left: 6px;
+
+        }
+
+        /* Animation */
+        @keyframes write360 {
+          to {
+            opacity: 1;
+            transform: scale(1) rotate(0deg);
+          }
+        }
+      </style>
+      {{-- <section class="products-section py-5">
+        <div class="container text-center">
+          <h3 class="rp_heading fw-bold mb-4 ">🚀 Explore Our Services</h3>
+          <p class="packet_360_sub_heading text-muted mb-5">
             Discover our unique solutions tailored to accelerate your business growth
-        </p>
+          </p>
 
-        <div class="row g-4 justify-content-center">
+          <div class="row g-4 justify-content-center">
             @foreach($mainProducts as $product)
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                    <a href="{{ route('frontend.main_products.show', $product->id) }}" 
-                       class="product-card d-block text-decoration-none">
-                        <div class="icon-box mb-3">
-                            <i class="fas fa-cogs"></i>
-                        </div>
-                        <h5 class="fw-semibold">{{ $product->name }}</h5>
-                    </a>
+            <div class="col-lg-3 col-md-4 col-sm-6">
+              <a href="{{ route('frontend.main_products.show', $product->id) }}"
+                class="product-card d-block text-decoration-none">
+                <div class="icon-box mb-3">
+                  <i class="fas fa-cogs"></i>
                 </div>
+                <h5 class="fw-semibold">{{ $product->name }}</h5>
+              </a>
+            </div>
             @endforeach
 
             @if(isset($services))
-                @foreach($services as $service)
-                    <div class="col-lg-3 col-md-4 col-sm-6">
-                        <a href="{{ route('frontend.services.show', $service->id) }}" 
-                           class="product-card d-block text-decoration-none">
-                            <div class="icon-box mb-3">
-                                <i class="fas fa-briefcase"></i>
-                            </div>
-                            <h5 class="fw-semibold">{{ $service->name }}</h5>
-                        </a>
-                    </div>
-                @endforeach
+            @foreach($services as $service)
+            <div class="col-lg-3 col-md-4 col-sm-6">
+              <a href="{{ route('frontend.services.show', $service->id) }}"
+                class="product-card d-block text-decoration-none">
+                <div class="icon-box mb-3">
+                  <i class="fas fa-briefcase"></i>
+                </div>
+                <h5 class="fw-semibold">{{ $service->name }}</h5>
+              </a>
+            </div>
+            @endforeach
             @endif
+          </div>
         </div>
-    </div>
-</section>
-
-
-     <section class="container pt-5 pb-5 services-section">
-    <h2 class="rp_heading text-center mb-4 animate__animated animate__fadeInDown">
-        ✨ Why Choose Our Services
-    </h2>
-    <p class="text-center text-muted mb-5 animate__animated animate__fadeInUp">
-        We deliver excellence with innovation, commitment, and trust.
-    </p>
-
-    <div class="row g-4">
-        <!-- Card 1 -->
-        <div class="col-lg-4 col-sm-6 fade-in fade-in-left">
-            <div class="service-card text-center p-4 shadow-lg">
-                <div class="icon-wrapper parallax-icon bg-gradient">
-                    <i class="fas fa-user-cog"></i>
-                </div>
-                <div class="card-body mt-4">
-                    <h3 class="card-title">Technical Support</h3>
-                    <p>
-                        Our 24/7 technical team is ready to solve your problems with 
-                        highly skilled engineers, consultants, and IT experts.
-                    </p>
-                </div>
-            </div>
+      </section> --}}
+      <section class="pack-services-ultra">
+        <div class="pack-floating-visual">
+          <img src="/img/GMR_carousel-2_0003_4-Picsart-BackgroundRemover.webp" alt="Packaging Visual">
         </div>
+        <div class="container">
 
-        <!-- Card 2 -->
-        <div class="col-lg-4 col-sm-6 fade-in fade-in-down">
-            <div class="service-card text-center p-4 shadow-lg">
-                <div class="icon-wrapper parallax-icon bg-gradient">
-                    <i class="fa-solid fa-star"></i>
-                </div>
-                <div class="card-body mt-4">
-                    <h3 class="card-title">Committed to Quality</h3>
-                    <p>
-                        We ensure top-notch quality in every project, 
-                        maintaining global standards for your success.
-                    </p>
-                </div>
+
+
+          <!-- Heading -->
+          <div class="text-center mb-5">
+            <h3 class="rp_heading">Packaging Solutions That Perform</h3>
+            <p class="packet_360_sub_heading">
+              Engineered protection, sustainability, and precision — built for scale
+            </p>
+          </div>
+
+          <!-- Services -->
+          <div class="row g-4">
+
+            <div class="col-lg-3 col-md-6">
+              <div class="ultra-card">
+                <div class="icon-orb">📦</div>
+                <h5>Custom Packaging</h5>
+                <p>
+                  Bespoke packaging solutions precisely engineered to match your product and brand.
+                </p>
+              </div>
             </div>
+
+            <div class="col-lg-3 col-md-6">
+              <div class="ultra-card">
+                <div class="icon-orb">🛡️</div>
+                <h5>Protective Solutions</h5>
+                <p>
+                  Advanced shock, moisture, and impact protection for safe global transit.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+              <div class="ultra-card">
+                <div class="icon-orb">🌱</div>
+                <h5>Sustainable Materials</h5>
+                <p>
+                  Eco-conscious materials that reduce waste without compromising strength.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+              <div class="ultra-card">
+                <div class="icon-orb">🚚</div>
+                <h5>Logistics-Optimized</h5>
+                <p>
+                  Smart designs built for stacking efficiency, storage, and cost control.
+                </p>
+              </div>
+            </div>
+
+          </div>
+
         </div>
+      </section>
+      <style>
+        /* SECTION BASE */
+        .pack-services-ultra {
+          position: relative;
+          overflow: visible;
+          padding: 90px 0;
+          /* background: linear-gradient(180deg, #ffffff 0%, #f7f9fc 100%); */
+        }
 
-        <!-- Card 3 -->
-        <div class="col-lg-4 col-sm-6 fade-in fade-in-right">
-            <div class="service-card text-center p-4 shadow-lg">
-                <div class="icon-wrapper parallax-icon bg-gradient">
-                    <i class="fa-regular fa-folder-open"></i>
+        /* FLOATING IMAGE – LEFT CORNER */
+        .pack-floating-visual {
+          position: absolute;
+          left: -90px;
+          /* pushed outside for premium overlap */
+          top: 15%;
+          transform: translateY(-50%);
+          width: 320px;
+          z-index: 999;
+          pointer-events: none;
+        }
+
+        /* IMAGE STYLE */
+        .pack-floating-visual img {
+          width: 90%;
+          border-radius: 22px;
+          /* box-shadow: 0 40px 90px rgba(0, 0, 0, 0.18); */
+          transform: rotate(5deg);
+          animation: packFloatLeft 8s ease-in-out infinite;
+        }
+
+        /* FLOAT ANIMATION */
+        @keyframes packFloatLeft {
+          0% {
+            transform: translateY(0) rotate(5deg);
+          }
+
+          50% {
+            transform: translateY(-16px) rotate(3deg);
+          }
+
+          100% {
+            transform: translateY(0) rotate(5deg);
+          }
+        }
+
+        /* CONTENT ABOVE IMAGE */
+        .pack-services-ultra .container {
+          position: relative;
+          z-index: 2;
+        }
+
+        /* RESPONSIVE: HIDE ON MOBILE */
+        @media (max-width: 991px) {
+          .pack-floating-visual {
+            display: none;
+          }
+        }
+
+        .pack-services-ultra {
+          padding: 100px 0;
+          /* background:
+                                                            radial-gradient(circle at 20% 0%, rgba(199, 90, 28, 0.08), transparent 40%),
+                                                            linear-gradient(180deg, #ffffff 0%, #f4f7fb 100%); */
+          background: #f3eff0;
+        }
+
+        /* CARD */
+        .ultra-card {
+          height: 100%;
+          padding: 46px 30px;
+          border-radius: 20px;
+
+          background: rgba(255, 255, 255, 0.7);
+          backdrop-filter: blur(14px);
+          -webkit-backdrop-filter: blur(14px);
+
+          border: 1px solid rgba(255, 255, 255, 0.6);
+
+          box-shadow:
+            0 25px 60px rgba(0, 0, 0, 0.06);
+
+          transition:
+            transform 0.45s ease,
+            box-shadow 0.45s ease,
+            border 0.45s ease;
+          position: relative;
+          overflow: hidden;
+        }
+
+        /* GRADIENT EDGE GLOW */
+        .ultra-card::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          border-radius: 20px;
+          padding: 1px;
+          background: linear-gradient(120deg,
+              transparent,
+              rgba(199, 90, 28, 0.6),
+              transparent);
+          opacity: 0;
+          transition: opacity 0.45s ease;
+        }
+
+        /* HOVER */
+        .ultra-card:hover {
+          transform: translateY(-14px);
+          box-shadow:
+            0 40px 90px rgba(0, 0, 0, 0.14);
+        }
+
+        .ultra-card:hover::before {
+          opacity: 1;
+        }
+
+        /* ICON ORB */
+        .icon-orb {
+          width: 64px;
+          height: 64px;
+          border-radius: 50%;
+          background:
+            radial-gradient(circle at 30% 30%, #fff, #f1f1f1);
+          box-shadow:
+            inset 0 0 0 1px rgba(0, 0, 0, 0.08),
+            0 12px 30px rgba(0, 0, 0, 0.12);
+
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 2rem;
+          margin-bottom: 22px;
+        }
+
+        /* TITLE */
+        .ultra-card h5 {
+          font-size: 1.15rem;
+          font-weight: 800;
+          color: #111;
+          margin-bottom: 12px;
+        }
+
+        /* TEXT */
+        .ultra-card p {
+          font-size: 0.95rem;
+          line-height: 1.65;
+          color: #555;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+          .ultra-card {
+            padding: 36px 24px;
+          }
+        }
+      </style>
+      <section class="premium-gallery-section">
+        <div class="container">
+
+          <h3 class="rp_heading text-center mb-4">
+            Our Packaging Excellence
+          </h3>
+          <p class="packet_360_sub_heading text-center mb-5">
+            Crafted solutions designed for protection, performance, and precision
+          </p>
+
+          <div class="gallery-wrap">
+            @foreach($latestGallery as $index => $image)
+              <div class="gallery-item" style="background-image:url('{{ asset($image->image) }}')">
+
+                <div class="gallery-overlay">
+                  <span>{{ $image->title ?? 'Packaging Excellence' }}</span>
                 </div>
-                <div class="card-body mt-4">
-                    <h3 class="card-title">2 in 1</h3>
-                    <p>
-                        We don’t just sell products, we deliver 
-                        **end-to-end IT solutions** tailored to your needs.
-                    </p>
-                </div>
-            </div>
+
+              </div>
+            @endforeach
+          </div>
+
+
         </div>
-    </div>
-</section>
+      </section>
+      <style>
+        /* SECTION */
+        .premium-gallery-section {
+          /* background: linear-gradient(180deg, #ffffff 0%, #f6f8fb 100%); */
+          padding: 80px 0;
+        }
 
-            <!-- partner-->
-            <style>
-                    /* Section Styling */
-                    .main-section {
-                        overflow: hidden;
-                        background-color: #f7f7f7;
-                        padding: 50px 0;
-                        position: relative;
-                    }
-            
-                    .rp_heading {
-                        font-size: 2rem;
-                        font-weight: bold;
-                        color: #4CAF50; /* Green for heading */
-                    }
-            
-                    .ambala_sub_heading {
-                        font-size: 1rem;
-                        color: #555;
-                    }
-            
-                    /* Continuous Scrolling Effect */
-                    .partners {
-                        overflow: hidden;
-                        white-space: nowrap;
-                        position: relative;
-                    }
-            
-                    .partners-row {
-                        display: inline-flex;
-                        animation: scroll-left 20s linear infinite;
-                    }
-            
-                    /* Keyframes for the scrolling effect */
-                    @keyframes scroll-left {
-                        0% {
-                            transform: translateX(0);
-                        }
-                        100% {
-                            transform: translateX(-50%);
-                        }
-                    }
-            
-                    /* Client card styling */
-                    .client-card {
-                        width: 150px;
-                        height: auto;
-                        margin: 0 15px;
-                        display: flex;
-                        align-items: center;
-                        justify-content: center;
-                        overflow: hidden;
-                        transition: transform 0.3s ease;
-                    }
-            
-                    .client-card img {
-                        max-width: 100%;
-                        height: auto;
-                        transition: transform 0.3s ease;
-                    }
-            
-                    /* Zoom effect on hover */
-                    .client-card:hover img {
-                        transform: scale(1.2);
-                    }
-            
-                    /* Pause animation on hover */
-                    .partners-row:hover {
-                        animation-play-state: paused;
-                    }
-            </style>
-            <div class="main-section ambala-section bg-white" data-aos="fade-left" data-aos-duration="1000">
-                <div>
-                    <div class="text-center mb-5">
-                        <h3 class="rp_heading">Our Partners</h3>
-                        <p class="ambala_sub_heading">Our trusted partner in driving innovation with cutting-edge customized software solutions.</p>
-                    </div>
-                    <div class="partners">
-                        <div class="partners-row">
-                            <!-- First Set of Partner Logos -->
-                            @foreach ($partners as $partner)
-                                <div class="client-card">
-                                    <img src="{{ asset('media/partners/' . $partner->image) }}" alt="{{ $partner->name }}">
-                                </div>
-                            @endforeach
-                            <!-- Duplicate Set for Seamless Scrolling -->
-                            @foreach ($partners as $partner)
-                                <div class="client-card">
-                                    <img src="{{ asset('media/partners/' . $partner->image) }}" alt="{{ $partner->name }}">
-                                </div>
-                            @endforeach
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- revirew-->
-            <style>
-                    /* Styling the Testimonial Section */
-                    .about {
-                        padding: 50px 0;
-                        overflow: hidden;
-                    }
-            
-                    .rp_heading {
-                        font-size: 2.5rem;
-                        font-weight: bold;
-                        color: #4CAF50; /* Green heading */
-                    }
-            
-                    .ambala_sub_heading {
-                        font-size: 1.1rem;
-                        color: #666;
-                        margin-bottom: 2rem;
-                    }
-            
-                    /* Carousel styling */
-                    .unique-testimonial-carousel .item {
-                        display: flex;
-                        justify-content: center;
-                        align-items: center;
-                        padding: 20px;
-                    }
-            
-                    .unique-testimonial-block {
-                        max-width: 600px;
-                        background-color: #fff;
-                        border-radius: 15px;
-                        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-                        padding: 30px;
-                        position: relative;
-                        overflow: hidden;
-                        transition: transform 0.3s;
-                        z-index: 1;
-                    }
-            
-                    .unique-testimonial-block:hover {
-                        transform: scale(1.05);
-                        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-                    }
-            
-                    .quote {
-                        font-size: 3rem;
-                        color: #4CAF50;
-                        position: absolute;
-                        top: 10px;
-                        left: 20px;
-                        opacity: 0.1;
-                        z-index: -1;
-                    }
-            
-                    .review-text {
-                        font-size: 1rem;
-                        color: #333;
-                        margin-bottom: 20px;
-                        line-height: 1.6;
-                    }
-            
-                    .author-info h6 {
-                        margin: 0;
-                        font-weight: bold;
-                    }
-            
-                    .author-info small {
-                        color: #777;
-                    }
-            
-                    /* Play button styling */
-                    .play-icon-center {
-                        cursor: pointer;
-                        color: #FF0000;
-                        font-size: 1.4rem;
-                        margin-left: 10px;
-                        transition: transform 0.3s;
-                    }
-            
-                    .play-icon-center:hover {
-                        transform: scale(1.2);
-                    }
-            
-                    /* Parallax effect */
-                    .about {
-                        background-attachment: fixed;
-                        background-size: cover;
-                    }
-            
-                    /* Animation effects */
-                    [data-aos="fade-right"] {
-                        transform: translateX(-50px);
-                        opacity: 0;
-                        transition: all 1s ease;
-                    }
-            
-                    [data-aos="fade-right"].aos-animate {
-                        transform: translateX(0);
-                        opacity: 1;
-                    }
-            </style> 
-            <div class="about ambala-section bg-white" data-aos="fade-right" data-aos-duration="1000">
-                <div class="container">
-                    <div class="text-center mb-5">
-                        <h3 class="rp_heading">Testimonials from Our Respected Clients</h3>
-                        <p class="ambala_sub_heading">Trusted by leading brands, we deliver exceptional software solutions that drive results.</p>
-                    </div>
-                    <div class="unique-testimonial-carousel owl-carousel owl-theme">
-                        @foreach ($reviews as $review)
-                            <div class="item" data-aos="fade-up" data-aos-duration="1000">
-                                <div class="unique-testimonial-block d-flex flex-column justify-content-between">
-                                    <span class="alt-font quote">“</span>
-                                    <p class="review-text">{!! $review->text !!}</p>
-                                    <div class="d-flex align-items-center justify-content-center author-info">
-                                        <img class="img-fluid rounded-circle me-3"
-                                             src="{{ asset('media/review/' . $review->image) }}"
-                                             alt="{{ $review->author }}" style="width: 50px; height: 50px;">
-                                        <div>
-                                            <h6 class="mb-0 font-weight-bold">{{ $review->author }}</h6>
-                                            <small>{{ $review->role }}</small>
-                                            @if ($review->video_url)
-                                                @php
-                                                    $embedUrl = str_replace(['youtu.be/', 'watch?v='], 'www.youtube.com/embed/', $review->video_url);
-                                                @endphp
-                                                <i class="fa fa-play-circle play-icon-center" onclick="playReviewVideo('{{ $embedUrl }}')"></i>
-                                            @endif
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        @endforeach
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Video Modal -->
-            <div class="modal fade" id="reviewVideoModal" tabindex="-1" role="dialog" aria-labelledby="reviewVideoModalLabel" aria-hidden="true">
-                <div class="modal-dialog modal-lg" role="document">
-                    <div class="modal-content">
-                        <div class="text-center">
-                            <iframe id="reviewVideoIframe" width="100%" height="500" frameborder="0"
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                    allowfullscreen></iframe>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-            <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-            <script>
-                AOS.init();
-            
-                // Function to play video in the modal
-                function playReviewVideo(videoUrl) {
-                    const reviewVideoIframe = document.getElementById('reviewVideoIframe');
-                    reviewVideoIframe.src = `${videoUrl}?autoplay=1&rel=0`;
-                    $('#reviewVideoModal').modal('show');
-            
-                    $('#reviewVideoModal').on('hidden.bs.modal', function () {
-                        reviewVideoIframe.src = '';
-                    });
-                }
-            
-                // Initialize the Owl Carousel for testimonials
-                $(document).ready(function () {
-                    $(".unique-testimonial-carousel").owlCarousel({
-                        loop: true,
-                        margin: 20,
-                        nav: false,
-                        center: true,
-                        items: 1,
-                        dots: true,
-                        autoplay: true,
-                        autoplayTimeout: 4000,
-                        smartSpeed: 800,
-                        responsive: {
-                            0: { items: 1 },
-                            600: { items: 2 },
-                            1000: { items: 3 }
-                        }
-                    });
-                });
-            </script>
-            
+        /* GALLERY WRAP */
+        .gallery-wrap {
+          display: flex;
+          width: 100%;
+          height: 52vh;
+          /* reduced from 65vh */
+          min-height: 420px;
+          /* prevents too small on large screens */
+          border-radius: 22px;
+          overflow: hidden;
+          /* box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15); */
+        }
 
-        <section class="industries-section py-5">
-    <div class="container text-center">
-        <h3 class="rp_heading fw-bold mb-3">🌍 Industries We Serve</h3>
-        <p class="ambala_sub_heading text-muted mb-5">
-            Next Olio IT delivers innovative software solutions across diverse industries
+
+        /* ITEM */
+        .gallery-item {
+          flex: 1;
+          position: relative;
+          background-position: center;
+          background-size: cover;
+          transition: flex 0.8s cubic-bezier(.4, 0, .2, 1);
+          cursor: pointer;
+        }
+
+        /* EXPAND ON HOVER */
+        .gallery-item:hover {
+          flex: 6;
+        }
+
+        /* DARK GLASS OVERLAY */
+        .gallery-overlay {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(to top,
+              rgba(0, 0, 0, 0.65),
+              rgba(0, 0, 0, 0.15));
+          display: flex;
+          align-items: flex-end;
+          padding: 30px;
+          opacity: 0;
+          transition: opacity 0.4s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+          opacity: 1;
+        }
+
+        /* TEXT */
+        .gallery-overlay span {
+          color: #fff;
+          font-size: 1.2rem;
+          font-weight: 600;
+          letter-spacing: 0.5px;
+        }
+
+
+
+        @media (max-width: 992px) {
+
+          .gallery-wrap {
+            flex-direction: column;
+            height: auto;
+          }
+
+          .gallery-item {
+            flex: none;
+            /* 🔥 IMPORTANT */
+            width: 100%;
+            height: 260px;
+            /* give image space */
+          }
+
+          .gallery-item:hover {
+            flex: none;
+            /* kill hover effect */
+          }
+
+          .gallery-overlay {
+            opacity: 1;
+          }
+        }
+      </style>
+
+
+      <section class="container py-5 services-section">
+        <h2 class="rp_heading text-center mb-3">✨ Why Choose Our Services</h2>
+        <p class="text-center text-muted mb-5">
+          We deliver excellence with innovation, commitment, and trust.
         </p>
 
         <div class="row g-4 justify-content-center">
+          <!-- Card 1 -->
+          <div class="col-md-6 col-lg-4">
+            <div class="service-card text-center p-4">
+              <div class="icon-box-1 mx-auto mb-3">
+                <i class="fas fa-user-cog"></i>
+              </div>
+              <h5 class="fw-bold mb-3">Technical Support</h5>
+              <p class="text-muted">
+                Our 24/7 technical team is ready to solve your challenges with highly skilled engineers and IT experts.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="col-md-6 col-lg-4">
+            <div class="service-card text-center p-4">
+              <div class="icon-box-1 mx-auto mb-3">
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <h5 class="fw-bold mb-3">Committed to Quality</h5>
+              <p class="text-muted">
+                Every project meets international quality standards to ensure long-term reliability and success.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="col-md-6 col-lg-4">
+            <div class="service-card text-center p-4">
+              <div class="icon-box-1 mx-auto mb-3">
+                <i class="fa-regular fa-folder-open"></i>
+              </div>
+              <h5 class="fw-bold mb-3">Complete IT Solutions</h5>
+              <p class="text-muted">
+                We provide end-to-end digital solutions designed to streamline your business and drive growth.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <style>
+        .services-section {
+          background-color: #f3eff0;
+        }
+
+        /* Card layout */
+        .service-card {
+          background: #fff;
+          border: 1px solid #dcdcdc;
+          border-radius: 10px;
+          height: 100%;
+          text-align: center;
+        }
+
+        /* Icon circle */
+        .icon-box-1 {
+          background: #ffffff;
+          color: #0f5132;
+          border: 1px solid #0f5132;
+          border-radius: 50%;
+          width: 70px;
+          height: 70px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 1.8rem;
+        }
+
+        /* Titles */
+        .service-card h5 {
+          color: #222;
+          font-weight: 700;
+          font-size: 1.1rem;
+          margin-bottom: 0.75rem;
+        }
+
+        /* Paragraphs */
+        .service-card p {
+          font-size: 0.95rem;
+          line-height: 1.6;
+          color: #555;
+          max-width: 90%;
+          margin: 0 auto;
+          word-wrap: break-word;
+          white-space: normal;
+        }
+
+        .icon-box-1 i {
+          font-size: 48px;
+          /* margin-bottom: 20px; */
+          display: inline-block;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+          .icon-box-1 {
+            width: 55px;
+            height: 55px;
+            font-size: 1.4rem;
+          }
+
+          .service-card h5 {
+            font-size: 1rem;
+          }
+
+          .service-card p {
+            font-size: 0.9rem;
+          }
+        }
+      </style>
+
+
+      <style>
+        .tech-stack-section {
+          background-color: #fff;
+        }
+
+        /* Grid Layout */
+        .tech-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+          gap: 20px;
+          justify-content: center;
+        }
+
+        /* Each Tech Box */
+        .tech-item {
+          background-color: #fff8f6;
+          /* Light pastel tone */
+          border: 1px solid #f1f1f1;
+          border-radius: 6px;
+          padding: 25px 15px;
+          text-align: center;
+          height: 150px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        /* Hover effect - shade clears */
+        .tech-item:hover {
+          background-color: #ffffff;
+          border-color: #e0e0e0;
+        }
+
+        /* Logo */
+        .tech-logo {
+          max-height: 55px;
+          width: auto;
+          object-fit: contain;
+          margin-bottom: 10px;
+          transition: transform 0.3s ease;
+        }
+
+        /* Optional: Tiny scale effect for refinement */
+        .tech-item:hover .tech-logo {
+          transform: scale(1.03);
+        }
+
+        /* Name */
+        .tech-name {
+          font-size: 0.95rem;
+          font-weight: 600;
+          color: #1a1a1a;
+          margin: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+          .tech-item {
+            height: 120px;
+            padding: 15px;
+          }
+
+          .tech-logo {
+            max-height: 40px;
+          }
+
+          .tech-name {
+            font-size: 0.85rem;
+          }
+        }
+      </style>
+
+
+      <section class="partners-glass-section" data-aos="fade-up" data-aos-duration="1200">
+        <div class="container text-center mb-5">
+          <h3 class="rp_heading">Our Partners</h3>
+          <p class="packet_360_sub_heading">
+            Trusted by innovative brands shaping the future
+          </p>
+        </div>
+
+        <div class="glass-marquee">
+          <div class="glass-track">
+
+            {{-- Loop 1 --}}
+            @foreach ($partners as $partner)
+              <div class="glass-card">
+                <img src="{{ asset('media/partners/' . $partner->image) }}" alt="{{ $partner->name }}">
+              </div>
+            @endforeach
+
+            {{-- Loop 2 (duplicate for seamless motion) --}}
+            @foreach ($partners as $partner)
+              <div class="glass-card">
+                <img src="{{ asset('media/partners/' . $partner->image) }}" alt="{{ $partner->name }}">
+              </div>
+            @endforeach
+
+          </div>
+        </div>
+      </section>
+      <style>
+        /* SECTION */
+        .partners-glass-section {
+          background: linear-gradient(180deg, #f4eff0 0%, #f4eff0 100%);
+          padding: 90px 0 70px;
+          overflow: hidden;
+        }
+
+        /* MARQUEE */
+        .glass-marquee {
+          width: 100%;
+          overflow: hidden;
+          position: relative;
+        }
+
+        /* TRACK */
+        .glass-track {
+          display: flex;
+          gap: 50px;
+          width: max-content;
+          padding: 10px 0;
+          animation: glassScroll 40s linear infinite;
+        }
+
+        /* Pause on hover */
+        .glass-marquee:hover .glass-track {
+          animation-play-state: paused;
+        }
+
+        /* GLASS CARD */
+        .glass-card {
+          min-width: 190px;
+          height: 115px;
+          border-radius: 18px;
+
+          background: rgba(255, 255, 255, 0.55);
+          backdrop-filter: blur(14px);
+          -webkit-backdrop-filter: blur(14px);
+
+          box-shadow:
+            0 20px 45px rgba(0, 0, 0, 0.08),
+            inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          transition:
+            transform 0.45s ease,
+            box-shadow 0.45s ease,
+            background 0.45s ease;
+        }
+
+        /* LOGO */
+        .glass-card img {
+          max-width: 120px;
+          max-height: 60px;
+          object-fit: contain;
+          filter: grayscale(100%) opacity(0.65);
+          transition: all 0.45s ease;
+        }
+
+        /* HOVER EFFECT */
+        .glass-card:hover {
+          transform: translateY(-10px) scale(1.04);
+          background: rgba(255, 255, 255, 0.75);
+          box-shadow:
+            0 30px 70px rgba(0, 0, 0, 0.18),
+            inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+        }
+
+        .glass-card:hover img {
+          filter: grayscale(0%) opacity(1);
+          transform: scale(1.08);
+        }
+
+        /* ANIMATION */
+        @keyframes glassScroll {
+          0% {
+            transform: translateX(0);
+          }
+
+          100% {
+            transform: translateX(-50%);
+          }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 992px) {
+          .glass-track {
+            gap: 36px;
+            animation-duration: 30s;
+          }
+
+          .glass-card {
+            min-width: 155px;
+            height: 95px;
+          }
+
+          .glass-card img {
+            max-width: 95px;
+            max-height: 48px;
+          }
+        }
+
+        @media (max-width: 576px) {
+          .glass-track {
+            gap: 26px;
+            animation-duration: 24s;
+          }
+
+          .glass-card {
+            min-width: 135px;
+            height: 85px;
+            border-radius: 14px;
+          }
+        }
+      </style>
+
+      <div class="about packet_360-section bg-white" data-aos="fade-right" data-aos-duration="1000">
+        <div class="container">
+          <div class="text-center mb-5">
+            <h3 class="rp_heading">Testimonials from Our Respected Clients</h3>
+            <p class="packet_360_sub_heading">Trusted by leading brands, we deliver exceptional software solutions that
+              drive results.</p>
+          </div>
+          <div class="unique-testimonial-carousel owl-carousel owl-theme">
+            @foreach ($reviews as $review)
+              <div class="item" data-aos="fade-up" data-aos-duration="1000">
+                <div class="unique-testimonial-block d-flex flex-column justify-content-between">
+                  <span class="alt-font quote">“</span>
+                  <p class="review-text">{!! $review->text !!}</p>
+                  <div class="d-flex align-items-center justify-content-center author-info">
+                    <img class="img-fluid rounded-circle me-3" src="{{ asset('media/review/' . $review->image) }}"
+                      alt="{{ $review->author }}" style="width: 50px; height: 50px;">
+                    <div>
+                      <h6 class="mb-0 font-weight-bold">{{ $review->author }}</h6>
+                      <small>{{ $review->role }}</small>
+                      @if ($review->video_url)
+                        @php
+                          $embedUrl = str_replace(['youtu.be/', 'watch?v='], 'www.youtube.com/embed/', $review->video_url);
+                        @endphp
+                        <i class="fa fa-play-circle play-icon-center" onclick="playReviewVideo('{{ $embedUrl }}')"></i>
+                      @endif
+                    </div>
+                  </div>
+                </div>
+              </div>
+            @endforeach
+          </div>
+        </div>
+      </div>
+
+      <!-- Video Modal -->
+      <div class="modal fade" id="reviewVideoModal" tabindex="-1" role="dialog" aria-labelledby="reviewVideoModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+          <div class="modal-content">
+            <div class="text-center">
+              <iframe id="reviewVideoIframe" width="100%" height="500" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+      <script>
+        AOS.init();
+
+        // Function to play video in the modal
+        function playReviewVideo(videoUrl) {
+          const reviewVideoIframe = document.getElementById('reviewVideoIframe');
+          reviewVideoIframe.src = `${videoUrl}?autoplay=1&rel=0`;
+          $('#reviewVideoModal').modal('show');
+
+          $('#reviewVideoModal').on('hidden.bs.modal', function () {
+            reviewVideoIframe.src = '';
+          });
+        }
+
+        // Initialize the Owl Carousel for testimonials
+        $(document).ready(function () {
+          $(".unique-testimonial-carousel").owlCarousel({
+            loop: true,
+            margin: 20,
+            nav: false,
+            center: true,
+            items: 1,
+            dots: true,
+            autoplay: true,
+            autoplayTimeout: 4000,
+            smartSpeed: 800,
+            responsive: {
+              0: { items: 1 },
+              600: { items: 2 },
+              1000: { items: 3 }
+            }
+          });
+        });
+      </script>
+
+
+      <section class="industries-section py-5">
+        <div class="container text-center">
+          <h3 class="rp_heading fw-bold mb-3">Who We Work With</h3>
+          <p class="packet_360_sub_heading text-muted mb-5">
+            Next Olio IT delivers innovative software solutions across diverse industries
+          </p>
+
+          <div class="row g-4 justify-content-center">
             <!-- Industry Cards -->
             @php
-                $industries = [
-                    ['icon'=>'fa-university','color'=>'text-primary','name'=>'Banking'],
-                    ['icon'=>'fa-shopping-cart','color'=>'text-success','name'=>'E-commerce'],
-                    ['icon'=>'fa-network-wired','color'=>'text-info','name'=>'Telecom'],
-                    ['icon'=>'fa-city','color'=>'text-warning','name'=>'Real Estate'],
-                    ['icon'=>'fa-laptop-code','color'=>'text-danger','name'=>'Software'],
-                    ['icon'=>'fa-heartbeat','color'=>'text-pink','name'=>'Healthcare'],
-                    ['icon'=>'fa-utensils','color'=>'text-orange','name'=>'Food '],
-                    ['icon'=>'fa-music','color'=>'text-purple','name'=>'Music'],
-                    ['icon'=>'fa-tv','color'=>'text-secondary','name'=>'Media'],
-                    ['icon'=>'fa-graduation-cap','color'=>'text-primary','name'=>'Education'],
-                    ['icon'=>'fa-plane-departure','color'=>'text-info','name'=>'Travel'],
-                    ['icon'=>'fa-store','color'=>'text-success','name'=>'Retail'],
-                    ['icon'=>'fa-car','color'=>'text-danger','name'=>'Automotive'],
-                    ['icon'=>'fa-robot','color'=>'text-warning','name'=>'AI & Robotics'],
-                    ['icon'=>'fa-gamepad','color'=>'text-purple','name'=>'Gaming'],
-                    ['icon'=>'fa-broadcast-tower','color'=>'text-info','name'=>'Broadcasting'],
-                    ['icon'=>'fa-solar-panel','color'=>'text-success','name'=>'Energy'],
-                    ['icon'=>'fa-truck','color'=>'text-orange','name'=>'Logistics'],
-                    ['icon'=>'fa-shield-alt','color'=>'text-primary','name'=>'Cybersecurity'],
-                    ['icon'=>'fa-hand-holding-medical','color'=>'text-danger','name'=>'Pharma'],
-                    ['icon'=>'fa-gavel','color'=>'text-secondary','name'=>'Legal'],
-                    ['icon'=>'fa-vr-cardboard','color'=>'text-warning','name'=>'AR/VR'],
-                    ['icon'=>'fa-satellite','color'=>'text-info','name'=>'Space Tech'],
-                ];
+              $industries = [
+                ['icon' => 'fa-university', 'color' => 'text-dark', 'name' => 'Banking'],
+                ['icon' => 'fa-shopping-cart', 'color' => 'text-dark', 'name' => 'E-commerce'],
+                ['icon' => 'fa-network-wired', 'color' => 'text-dark', 'name' => 'Telecom'],
+                ['icon' => 'fa-city', 'color' => 'text-dark', 'name' => 'Real Estate'],
+                ['icon' => 'fa-laptop-code', 'color' => 'text-dark', 'name' => 'Software'],
+                ['icon' => 'fa-heartbeat', 'color' => 'text-dark', 'name' => 'Healthcare'],
+                ['icon' => 'fa-utensils', 'color' => 'text-dark', 'name' => 'Food '],
+                ['icon' => 'fa-music', 'color' => 'text-dark', 'name' => 'Music'],
+                ['icon' => 'fa-tv', 'color' => 'text-dark', 'name' => 'Media'],
+                ['icon' => 'fa-graduation-cap', 'color' => 'text-dark', 'name' => 'Education'],
+                ['icon' => 'fa-plane-departure', 'color' => 'text-dark', 'name' => 'Travel'],
+                ['icon' => 'fa-store', 'color' => 'text-dark', 'name' => 'Retail'],
+                ['icon' => 'fa-car', 'color' => 'text-dark', 'name' => 'Automotive'],
+                ['icon' => 'fa-robot', 'color' => 'text-dark', 'name' => 'AI & Robotics'],
+                ['icon' => 'fa-gamepad', 'color' => 'text-dark', 'name' => 'Gaming'],
+                ['icon' => 'fa-broadcast-tower', 'color' => 'text-dark', 'name' => 'Broadcasting'],
+                ['icon' => 'fa-solar-panel', 'color' => 'text-dark', 'name' => 'Energy'],
+                ['icon' => 'fa-truck', 'color' => 'text-dark', 'name' => 'Logistics'],
+                ['icon' => 'fa-shield-alt', 'color' => 'text-dark', 'name' => 'Cybersecurity'],
+                ['icon' => 'fa-hand-holding-medical', 'color' => 'text-dark', 'name' => 'Pharma'],
+                ['icon' => 'fa-gavel', 'color' => 'text-dark', 'name' => 'Legal'],
+                ['icon' => 'fa-vr-cardboard', 'color' => 'text-dark', 'name' => 'AR/VR'],
+                ['icon' => 'fa-satellite', 'color' => 'text-dark', 'name' => 'Space Tech'],
+              ];
             @endphp
 
             @foreach($industries as $industry)
-                <div class="col-lg-2 col-md-3 col-sm-4 col-6">
-                    <div class="industry-card shadow-lg h-100">
-                        <i class="fas {{ $industry['icon'] }} industry-icon {{ $industry['color'] }}"></i>
-                        <p class="mt-2 fw-semibold">{{ $industry['name'] }}</p>
-                    </div>
+              <div class="col-lg-2 col-md-3 col-sm-4 col-6">
+                <div class="industry-card shadow-lg h-100">
+                  <i class="fas {{ $industry['icon'] }} industry-icon {{ $industry['color'] }}"></i>
+                  <p class="mt-2 fw-semibold">{{ $industry['name'] }}</p>
                 </div>
+              </div>
             @endforeach
+          </div>
         </div>
+      </section>
+
+
+
+
+
+
     </div>
-</section>
 
-
-
-             
-                
-           
-        </div>
-
-<section class="latest-blogs py-5 ">
-    <div class="container">
+    {{-- <section class="latest-blogs py-5 ">
+      <div class="container">
         <div class="text-center mb-5">
-            <h2 class="rp_heading fw-bold">Latest Article</h2>
-            <p class="ambala_sub_heading text-muted">Stay updated with our insights and news</p>
+          <h2 class="rp_heading fw-bold">Latest Article</h2>
+          <p class="packet_360_sub_heading text-muted">Stay updated with our insights and news</p>
         </div>
 
         <div class="row g-4">
-            @foreach($blogs->take(3) as $blog)
-                <div class="col-lg-4 col-md-6">
-                    <div class="blog-card shadow-sm h-100">
-                        <!-- Blog Image -->
-                        <div class="blog-card-img">
-                            <a href="{{ route('frontend.blogs.show', $blog->slug) }}">
-                                <img src="{{ asset('media/blogs/' . $blog->image) }}" alt="{{ $blog->title }}">
-                            </a>
-                        </div>
-                        
-                        <!-- Blog Content -->
-                        <div class="p-3">
-                            <span class="badge bg-success text-white mb-2">{{ $blog->category->name }}</span>
-                            <h5 class="fw-semibold">
-                                <a href="{{ route('frontend.blogs.show', $blog->slug) }}" class="blog-title-link">
-                                    {{ Str::limit($blog->title, 60) }}
-                                </a>
-                            </h5>
-                            <p class="text-muted small mb-2">
-                                <i class="fas fa-calendar-alt"></i> {{ $blog->created_at->format('M d, Y') }}
-                            </p>
-                            <p class="mb-3">{{ Str::limit(strip_tags($blog->content), 100, '...') }}</p>
-                            <a href="{{ route('frontend.blogs.show', $blog->slug) }}" class="btn btn-sm btn-outline-primary">
-                                Read More →
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            @endforeach
+          @foreach($blogs->take(3) as $blog)
+          <div class="col-lg-4 col-md-6">
+            <div class="blog-card shadow-sm h-100">
+              <!-- Blog Image -->
+              <div class="blog-card-img">
+                <a href="{{ route('frontend.blogs.show', $blog->slug) }}">
+                  <img src="{{ asset('media/blogs/' . $blog->image) }}" alt="{{ $blog->title }}">
+                </a>
+              </div>
+
+              <!-- Blog Content -->
+              <div class="p-3">
+                <span class="badge bg-success text-white mb-2">{{ $blog->category->name }}</span>
+                <h5 class="fw-semibold">
+                  <a href="{{ route('frontend.blogs.show', $blog->slug) }}" class="blog-title-link">
+                    {{ Str::limit($blog->title, 60) }}
+                  </a>
+                </h5>
+                <p class="text-muted small mb-2">
+                  <i class="fas fa-calendar-alt"></i> {{ $blog->created_at->format('M d, Y') }}
+                </p>
+                <p class="mb-3">{{ Str::limit(strip_tags($blog->content), 100, '...') }}</p>
+                <a href="{{ route('frontend.blogs.show', $blog->slug) }}" class="btn btn-sm btn-outline-primary">
+                  Read More →
+                </a>
+              </div>
+            </div>
+          </div>
+          @endforeach
         </div>
 
         <!-- View All Blogs Button -->
         <div class="text-center mt-4">
-            <a href="{{ route('frontend.blog') }}" class="btn butn btn-primary">
-                View All Blogs
-            </a>
+          <a href="{{ route('frontend.blog') }}" class="btn butn btn-primary">
+            View All Blogs
+          </a>
         </div>
-    </div>
-</section>
+      </div>
+    </section> --}}
 
-    @endsection
-    <style>
-        .title,
-        .caption {
-            color: white;
-            /* Make sure the text is a visible color */
-            font-size: 2rem;
-            /* Adjust the size as needed */
-            text-align: center;
-            /* Center the text */
-            position: relative;
-            /* Ensure it stays inside the slider container */
-            z-index: 10;
-            /* Make sure the text is above other elements */
-        }
-
-        .overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.5);
-            /* Add a dark overlay to improve text visibility */
-            z-index: 5;
-        }
-
-        .slide-content {
-            position: absolute;
-            bottom: 20%;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 10;
-            text-align: center;
-        }
-    </style>
+@endsection

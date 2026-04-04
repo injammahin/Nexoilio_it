@@ -17,28 +17,28 @@
             </div>
         </div>
     </div>
-    <section class="career container">
+    <section class="career container premium-gallery-section">
 
-        <div class="image-group career-top ambala-section wow animate__animated animate__zoomIn">
+        <div class="image-group career-top packet_360-section wow animate__animated animate__zoomIn">
             @foreach (['career_image_1', 'career_image_2', 'career_image_3', 'career_image_4'] as $imageField)
                 @if ($content && $content->{$imageField})
                     <div class="image-item image-item-{{ str_replace('career_image_', '', $imageField) }}">
                         <img src="{{ asset($content->{$imageField}) }}"
-                            alt="Career Image {{ str_replace('career_image_', '', $imageField) }}"
-                            class="img-fluid rounded shadow">
+                            alt="Career Image {{ str_replace('career_image_', '', $imageField) }}" class="img-fluid rounded shadow">
                     </div>
                 @endif
             @endforeach
         </div>
 
         <div class="text-center mb-2">
-            <h3 class="ambala_heading">Join Our Team </h3>
-            <p class="ambala_paragraph">At Ambala IT, we don’t just build software – we create solutions that transform
+            <h3 class="packet_360_heading">Join Our Team </h3>
+            <p class="packet_360_paragraph">At packet_360 IT, we don’t just build software – we create solutions that
+                transform
                 industries and
                 impact lives. As a leading software development company, we always look for talented
                 individuals who share our passion for technology, creativity, and continuous learning</p>
         </div>
-        <div class="why-work-with-us-section ambala-section">
+        <div class="why-work-with-us-section packet_360-section">
             <div class="row text-center g-2">
                 <!-- Card 1: Innovative Projects -->
                 <div class="col-md-4">
@@ -71,7 +71,8 @@
                             <i class="fas fa-clock"></i>
                         </div>
                         <h3 class="box-title wow text-nowrap">Flexible Work Environment</h3>
-                        <p class="ambala_sub_heading mt-2">We understand the importance of work-life balance. With flexible
+                        <p class="packet_360_sub_heading mt-2">We understand the importance of work-life balance. With
+                            flexible
                             working hours, you’ll find an
                             environment that supports your productivity and well-being.</p>
                     </div>
@@ -81,16 +82,8 @@
             </div>
         </div>
         @if (isset($jobs) && count($jobs) > 0)
-            <div id="openings" class="bg-white current-openings ambala-section">
+            <div id="openings" class="bg-white current-openings packet_360-section">
                 <div class="">
-                    <div class="header">
-                        <h3 class="ambala_heading wow">
-                            "Shape the tech future with us at Workspace Infotech Limited!"
-                        </h3>
-                        <p class=" ambala_sub_heading wow animate__animated animate__fadeInUp">Join our team to empower the
-                            next-gen creators.</p>
-                    </div>
-
                     <!-- Display Jobs -->
                     <div class="job-list">
                         @foreach ($jobs as $job)
@@ -101,7 +94,8 @@
                                         <span><i class="fas fa-briefcase"></i> {{ $job->employment_type }}</span>
                                         <div class="job-info">
                                             <p><strong>Vacancy:</strong> {{ $job->vacancy }}</p>
-                                            {{-- <p><strong>Deadline:</strong> {{ $job->application_deadline->format('jS F, Y') }} --}}
+                                            {{-- <p><strong>Deadline:</strong> {{ $job->application_deadline->format('jS F, Y') }}
+                                                --}}
                                             </p>
                                         </div>
                                     </div>
@@ -119,13 +113,13 @@
             </div>
         @endif
         @if (isset($content) && $content->faqs)
-            <div class="ambala-section">
+            <div class="packet_360-section">
                 <div class="container">
                     <hr />
                     <div class="row">
                         <div class="col-md-4">
                             <div>
-                                <h3 class="ambala_heading wow animate__animated animate__fadeInUp">FAQ</h3>
+                                <h3 class="packet_360_heading wow animate__animated animate__fadeInUp">FAQ</h3>
                             </div>
                         </div>
                         <div class="col-md-8">
@@ -135,15 +129,14 @@
                                         <div class="accordion-item wow animate__animated animate__fadeInUp"
                                             data-wow-delay=".{{ $index + 2 }}s">
                                             <h2 class="accordion-header" id="faqHeader{{ $index }}">
-                                                <button class="accordion-button collapsed" type="button"
-                                                    data-bs-toggle="collapse" data-bs-target="#faq{{ $index }}"
-                                                    aria-expanded="true" aria-controls="faq{{ $index }}">
+                                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                                    data-bs-target="#faq{{ $index }}" aria-expanded="true"
+                                                    aria-controls="faq{{ $index }}">
                                                     {{ $faq['title'] }}
                                                 </button>
                                             </h2>
                                             <div id="faq{{ $index }}" class="accordion-collapse collapse"
-                                                aria-labelledby="faqHeader{{ $index }}"
-                                                data-bs-parent="#faqAccordion">
+                                                aria-labelledby="faqHeader{{ $index }}" data-bs-parent="#faqAccordion">
                                                 <div class="accordion-body">
                                                     {!! $faq['answer'] !!}
                                                 </div>
@@ -167,8 +160,8 @@
         var faqAccordion = document.getElementById('faqAccordion');
         var accordionItems = faqAccordion.querySelectorAll('.accordion-button');
 
-        accordionItems.forEach(function(button) {
-            button.addEventListener('click', function() {
+        accordionItems.forEach(function (button) {
+            button.addEventListener('click', function () {
                 var target = document.querySelector(button.getAttribute('data-bs-target'));
                 var currentlyActive = faqAccordion.querySelector('.accordion-collapse.show');
 
@@ -181,11 +174,11 @@
         });
 
         // Ensure proper toggle behavior for FAQs and Job Openings
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             const accordionItems = document.querySelectorAll('.accordion-item .accordion-button');
 
             accordionItems.forEach(button => {
-                button.addEventListener('click', function() {
+                button.addEventListener('click', function () {
                     const target = document.querySelector(button.getAttribute('data-bs-target'));
                     const currentlyActive = document.querySelector('.accordion-collapse.show');
 

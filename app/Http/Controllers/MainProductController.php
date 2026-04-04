@@ -56,4 +56,16 @@ class MainProductController extends Controller
     {
         return view('frontend.sub_products.details', compact('sub_product'));
     }
+    public function destroy($id)
+{
+    // Find the record
+    $mainProduct = MainProduct::findOrFail($id);
+
+    // Delete it
+    $mainProduct->delete();
+
+    // Redirect back with success message
+    return redirect()->route('backend.main_products.index')
+                     ->with('success', 'Main Product deleted successfully.');
+}
 }

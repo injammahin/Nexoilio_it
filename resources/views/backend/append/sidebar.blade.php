@@ -24,7 +24,7 @@
 	</ul>
 </nav>
 <aside class="main-sidebar sidebar-dark-primary elevation-4 fixed-left" id="mainSidebar" style="overflow: auto;">
-	<a href="{{ url('/') }}" class="navbar-brand d-flex align-items-start">
+	<a href="{{ url('/') }}" target="_blank" class="navbar-brand d-flex align-items-start">
 		@if ($siteLogo)
 			<img src="{{ asset($siteLogo) }}" alt="Site Logo" class="img-fluid logo p-1"
 				style="height: 3rem; width:7rem !important; padding-left: 15px !important;">

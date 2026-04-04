@@ -10,23 +10,23 @@
                 alt="Gallery Banner" class="img-fluid">
             <div class="banner-overlay">
                 <div class="banner-text">
-                    <h1>Welcome to Ambala IT</h1>
+                    <h1>Welcome to packet_360 IT</h1>
                     <p>Innovative Solutions for a Digital World</p>
                 </div>
             </div>
         </div>
     </div>
 
-    <section class="gallery container">
+    <section class="gallery container premium-gallery-section">
         <!-- Image Gallery Section -->
         @if (isset($galleryImages) && $galleryImages->count() > 0)
-            <div class="image-gallery-section top ambala-section">
+            <div class="image-gallery-section top packet_360-section">
                 <div class="text-center mb-3">
-                    <span class="ambala_heading">Photo Gallery</span>
+                    <span class="packet_360_heading">Photo Gallery</span>
                 </div>
                 <!-- Tabs -->
-                <ul class="nav nav-pills mb-4 justify-content-center wow animate__animated animate__bounceInDown"
-                    id="pills-tab" role="tablist">
+                <ul class="nav nav-pills mb-4 justify-content-center wow animate__animated animate__bounceInDown" id="pills-tab"
+                    role="tablist">
                     <li class="nav-item">
                         <a class="nav-link active" id="pills-all-tab" data-toggle="pill" href="#pills-all" role="tab"
                             aria-controls="pills-all" aria-selected="true">All</a>
@@ -90,64 +90,6 @@
                 </div>
             </div>
         @endif
-
-        <!-- Video Section -->
-        @if (isset($videos) && $videos->count() > 0)
-            <div class="video-section ambala-section">
-                <div class="text-center mb-5">
-                    <span class="ambala_heading">Visual Media</span>
-                </div>
-                <div class="row" id="video-gallery">
-                    @foreach ($videos as $video)
-                        <div class="col-lg-4 col-md-6 mb-4 animate__animated animate__zoomIn video-item">
-                            <div class="video-thumbnail-wrapper position-relative wow animate__animated animate__fadeInUp">
-                                <div>
-                                    <img style="height: 200px !important; width:400px !important;"
-                                        src="{{ asset($video->image) }}" class="img-fluid video-thumbnail"
-                                        alt="Video Thumbnail" data-video-url="{{ $video->media_url }}">
-                                    <div class="play-icon">
-                                        <i class="fa fa-play-circle play-icon-center"></i>
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="mt-2 text-center">{{ $video->name }}</p>
-                        </div>
-                    @endforeach
-                </div>
-                <!-- Show More Button for Videos -->
-                <div class="text-center mt-4">
-                    <button class="butn read_more" id="load-more-videos">Show More Videos</button>
-                </div>
-            </div>
-        @endif
-
-        <!-- Print Media Section -->
-        @if (isset($mediaLinks) && $mediaLinks->count() > 0)
-            <div class="print-media-section ambala-section">
-                <div class="text-center mb-5">
-                    <span class="ambala_heading">Print Media</span>
-                </div>
-                <div class="row" id="media-gallery">
-                    @foreach ($mediaLinks as $media)
-                        <div class="col-lg-4 col-md-4 col-sm-6 mb-4 animate__animated animate__fadeInUp media-item">
-                            <div class="card text-center">
-                                <a href="{{ $media->media_url }}" target="_blank">
-                                    <img style="height: 200px !important; width:400px !important;"
-                                        src="{{ asset($media->image) }}" class="card-img-top" alt="Print Media">
-                                    <div class="card-body">
-                                        <h5 class="card-title">{{ $media->name }}</h5>
-                                    </div>
-                                </a>
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
-                <!-- Show More Button for Media -->
-                <div class="text-center mt-4">
-                    <button class="butn read_more" id="load-more-media">Show More Media</button>
-                </div>
-            </div>
-        @endif
     </section>
 
     <!-- Image Modal -->
@@ -159,8 +101,7 @@
                     <img id="modalImage" src="" alt="Modal Image" class="img-fluid next-image">
                 </div>
                 <div class="modal-footer d-flex justify-content-between">
-                    <button type="button" class="btn btn-secondary" id="prevImage"><i
-                            class="fa fa-arrow-left"></i></button>
+                    <button type="button" class="btn btn-secondary" id="prevImage"><i class="fa fa-arrow-left"></i></button>
                     <p id="modalImageDescription" class="mt-3"></p>
                     <button type="button" class="btn btn-secondary" id="nextImage"><i
                             class="fa fa-arrow-right"></i></button>
@@ -265,6 +206,12 @@
             background-color: #007bff;
         }
 
+        .btn:hover {
+            background: #110e0e !important;
+            color: #ffffff;
+            transition: all 0.2s ease;
+        }
+
         #imageModal .modal-dialog,
         #videoModal .modal-dialog {
             max-width: 90%;
@@ -279,13 +226,13 @@
 
 @section('scripts')
     <script>
-        $(document).ready(function() {
+        $(document).ready(function () {
             let imagesToShow = 12; // Initial number of images to show
             let videosToShow = 6; // Initial number of videos to show
             let mediaToShow = 6; // Initial number of media items to show
 
             // Show More Images Functionality
-            $('#load-more-images').click(function() {
+            $('#load-more-images').click(function () {
                 imagesToShow += 12; // Increase the number of images to show
                 $('#image-gallery .gallery-item').slice(0, imagesToShow)
                     .show(); // Show images up to the new limit
@@ -295,7 +242,7 @@
             });
 
             // Show More Videos Functionality
-            $('#load-more-videos').click(function() {
+            $('#load-more-videos').click(function () {
                 videosToShow += 6; // Increase the number of videos to show
                 $('#video-gallery .video-item').slice(0, videosToShow)
                     .show(); // Show videos up to the new limit
@@ -305,7 +252,7 @@
             });
 
             // Show More Media Functionality
-            $('#load-more-media').click(function() {
+            $('#load-more-media').click(function () {
                 mediaToShow += 6; // Increase the number of media items to show
                 $('#media-gallery .media-item').slice(0, mediaToShow)
                     .show(); // Show media items up to the new limit
@@ -327,7 +274,7 @@
                 'modalImageDescription'); // Reference the description container
 
             images.forEach((image, index) => {
-                image.addEventListener('click', function() {
+                image.addEventListener('click', function () {
                     currentImageIndex = index;
                     modalImage.src = this.src; // Set modal image
                     modalImageDescription.textContent = this.dataset
@@ -337,7 +284,7 @@
             });
 
             // Handle previous image functionality
-            document.getElementById('prevImage').addEventListener('click', function() {
+            document.getElementById('prevImage').addEventListener('click', function () {
                 currentImageIndex = (currentImageIndex > 0) ? currentImageIndex - 1 : images.length - 1;
                 modalImage.src = images[currentImageIndex].src;
                 modalImageDescription.textContent = images[currentImageIndex].dataset
@@ -345,7 +292,7 @@
             });
 
             // Handle next image functionality
-            document.getElementById('nextImage').addEventListener('click', function() {
+            document.getElementById('nextImage').addEventListener('click', function () {
                 currentImageIndex = (currentImageIndex < images.length - 1) ? currentImageIndex + 1 : 0;
                 modalImage.src = images[currentImageIndex].src;
                 modalImageDescription.textContent = images[currentImageIndex].dataset
@@ -357,7 +304,7 @@
             const videoModalIframe = document.getElementById('videoModalIframe');
 
             videoThumbnails.forEach(thumbnail => {
-                thumbnail.addEventListener('click', function() {
+                thumbnail.addEventListener('click', function () {
                     const videoUrl = this.querySelector('.video-thumbnail').dataset.videoUrl;
                     videoModalIframe.src = videoUrl;
                     $('#videoModal').modal('show');
@@ -365,7 +312,7 @@
             });
 
             // Clear video iframe on modal close
-            $('#videoModal').on('hidden.bs.modal', function() {
+            $('#videoModal').on('hidden.bs.modal', function () {
                 videoModalIframe.src = ''; // Clear video src when modal is closed
             });
         });

@@ -34,9 +34,9 @@ class NewProductController extends Controller
         'description' => 'nullable|string',
         'thumb_image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
         'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
-        'logo' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
-        'brochure' => 'nullable|mimes:pdf|max:10000',
-        'video_url' => 'nullable|string|max:255',
+        // 'logo' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
+        // 'brochure' => 'nullable|mimes:pdf|max:10000',
+        // 'video_url' => 'nullable|string|max:255',
         'navmenu_image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:2048'
     ]);
 
@@ -56,7 +56,8 @@ class NewProductController extends Controller
     $newProduct->video_url = $this->formatYoutubeUrl($request->video_url);
     $newProduct->save();
 
-    return redirect()->route('backend.new_products.index')->with('success', 'New Product created successfully.');
+return redirect()->route('backend.new_products.index')
+                 ->with('success', 'New Product created successfully.');
 }
 
 
@@ -88,8 +89,8 @@ class NewProductController extends Controller
         'description' => 'nullable|string',
         'thumb_image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
         'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
-        'logo' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
-        'brochure' => 'nullable|file|mimes:pdf|max:10000',
+        // 'logo' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
+        // 'brochure' => 'nullable|file|mimes:pdf|max:10000',
         'navmenu_image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048'
     ]);
 

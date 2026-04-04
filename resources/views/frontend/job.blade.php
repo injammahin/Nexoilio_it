@@ -61,15 +61,14 @@
                         <div class="apply-box text-center mb-4">
                             <p class="font-italic">Ready to apply? We can’t wait to meet you!</p>
                             <a href="{{ route('frontend.apply', ['slug' => $job->slug]) }}"
-                                class="btnn text-uppercase">Apply now at
-                                Ambala IT</a>
+                                class="text-uppercase btn-apply ">Apply now</a>
 
                             <p class="apply-note mt-4">Next, you’ll face an assessment to proceed. Apply for one job at a
                                 time and prepare well.</p>
-                            <p class="apply-privacy mt-2">* By applying for this job listing, you agree to our <a
-                                    href="#" class="text-info">Data Privacy Policy</a>.</p>
+                            <p class="apply-privacy mt-2">* By applying for this job listing, you agree to our <a href="#"
+                                    class="text-info">Data Privacy Policy</a>.</p>
                         </div>
-
+                        {{--
                         <div class="benefits-box">
                             <h3 class="mb-3">Basics & Benefits</h3>
                             <ul class="benefits-list">
@@ -81,7 +80,7 @@
                                 <li> Exceptional work culture and Friendly working environment</li>
 
                             </ul>
-                        </div>
+                        </div> --}}
 
                         <div class="widget">
                             <div class="widget-title p-2">
@@ -130,6 +129,17 @@
 </style>
 
 <style>
+    .btn-apply {
+        display: block;
+        text-align: center;
+        background: #c75a1c !important;
+        color: #fff;
+        padding: 14px;
+        border-radius: 999px;
+        margin: 20px 0;
+        font-weight: 700;
+    }
+
     /* Banner Section */
     .banner-section {
         position: relative;

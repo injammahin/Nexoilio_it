@@ -1,4 +1,4 @@
-.ambala-section {
+.packet_360-section {
     padding-top: 0px;
     padding-bottom: 2.5rem !important;
 }
@@ -21,7 +21,7 @@
         width: 33.33333333%;
     }
 
-    .ambala-section {
+    .packet_360-section {
         padding-top: 0px;
         padding-bottom: 1.5rem !important;
     }
@@ -799,4 +799,13 @@ ul.none .text-primary {
     transition: transform 0.5s ease-in !important;
     /* Control the speed of the zoom-out effect */
 
+}
+
+@media (max-width: 768px) {
+    p {
+        font-size: 1rem !important;
+        line-height: 1.5rem !important;
+        text-align: center !important;
+        color: var(--gray-dark) !important;
+    }
 }

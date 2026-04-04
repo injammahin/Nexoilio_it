@@ -6,9 +6,9 @@
         <div class="p-3">
             <div class="card">
                 <div class="card-header bg-job text-gray d-flex justify-content-between align-items-center">
-                    <h3 class="card-title">Manage Main Products</h3>
+                    <h3 class="card-title">Manage Main Services</h3>
                     <a href="{{ route('backend.main_products.create') }}" class="btn btn-sm btn-success ml-auto">
-                        <i class="fas fa-plus"></i> Add New Main Product
+                        <i class="fas fa-plus"></i> Add New Main Service
                     </a>
                 </div>
 

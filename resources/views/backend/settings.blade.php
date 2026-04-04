@@ -5,7 +5,7 @@
         <div class="p-3">
             <div class="card">
                 <div class="card-header bg-light text-gray d-flex justify-content-between align-items-center">
-                    <h3 class="card-title">Manage Settings</h3>
+                    <h3 class="card-title">Manage Settings (banner size must be 1200px/250px)</h3>
                 </div>
                 <div class="card-body">
                     @if (session('success'))
@@ -79,8 +79,7 @@
                                             <div id="{{ $type }}_image_preview" class="mt-3">
                                                 @if ($settings && $settings->{$type . '_banner'})
                                                     <img src="{{ asset($settings->{$type . '_banner'}) }}"
-                                                        class="img-fluid rounded shadow-sm"
-                                                        style="max-width: 100%; height: auto;">
+                                                        class="img-fluid rounded shadow-sm" style="max-width: 100%; height: auto;">
                                                 @endif
                                             </div>
                                         </div>
@@ -113,8 +112,7 @@
                                             <td class="text-left">
                                                 @if ($settings && $settings->{$type . '_banner'})
                                                     <img src="{{ asset($settings->{$type . '_banner'}) }}"
-                                                        class="img-fluid rounded shadow-sm"
-                                                        style="max-width: 200px; height: auto;">
+                                                        class="img-fluid rounded shadow-sm" style="max-width: 200px; height: auto;">
                                                 @else
                                                     <p>No banner uploaded</p>
                                                 @endif
@@ -153,7 +151,7 @@
 
             if (file && validImageTypes.includes(file.type)) {
                 const reader = new FileReader();
-                reader.onload = function(e) {
+                reader.onload = function (e) {
                     input.nextElementSibling.src = e.target.result;
                 };
                 reader.readAsDataURL(file);
@@ -164,7 +162,7 @@
         }
 
         // Auto-hide success message after 2 seconds
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             const successAlert = document.getElementById('success-alert');
             if (successAlert) {
                 setTimeout(() => {

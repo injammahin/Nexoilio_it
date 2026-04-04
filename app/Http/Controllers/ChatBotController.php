@@ -41,11 +41,11 @@ class ChatBotController extends Controller
             return 'How about "Shape of You" by Ed Sheeran? It\'s quite popular!';
         } elseif (strpos($input, 'tell me a joke') !== false) {
             return 'Why don’t scientists trust atoms? Because they make up everything!';
-        } elseif (strpos($input, 'what is ambala it') !== false || strpos($input, 'about ambala it') !== false) {
-            return 'Ambala IT is a technology solutions provider offering a range of services including software development, IT consultancy, and digital marketing. For more information, visit our website: https://www.ambalait.com/';
-        } elseif (strpos($input, 'founder of ambala it') !== false || strpos($input, 'who founded ambala it') !== false) {
-            return 'The founder of Ambala IT is Arif Sikdar. For more details, visit our website: https://www.ambalait.com/';
-        } elseif (strpos($input, 'services of ambala it') !== false || strpos($input, 'what services does ambala it provide') !== false) {
+        } elseif (strpos($input, 'what is packet_360 it') !== false || strpos($input, 'about packet_360 it') !== false) {
+            return 'packet_360 IT is a technology solutions provider offering a range of services including software development, IT consultancy, and digital marketing. For more information, visit our website: https://www.packet_360it.com/';
+        } elseif (strpos($input, 'founder of packet_360 it') !== false || strpos($input, 'who founded packet_360 it') !== false) {
+            return 'The founder of packet_360 IT is Arif Sikdar. For more details, visit our website: https://www.packet_360it.com/';
+        } elseif (strpos($input, 'services of packet_360 it') !== false || strpos($input, 'what services does packet_360 it provide') !== false) {
             return $this->servicesInfo();
         } elseif (strpos($input, 'software') !== false) {
             return $this->softwareInfo();
@@ -64,13 +64,13 @@ class ChatBotController extends Controller
         } elseif (strpos($input, 'inventory management') !== false) {
             return $this->inventoryManagementInfo();
         } else {
-            return 'I\'m not quite sure how to answer that. Could you please provide more details or ask about something else? For more information, you can visit our website: https://www.ambalait.com/';
+            return 'I\'m not quite sure how to answer that. Could you please provide more details or ask about something else? For more information, you can visit our website: https://www.packet_360it.com/';
         }
     }
 
     private function softwareInfo()
     {
-        return "Ambala IT provides several types of software solutions, including enterprise resource planning (ERP), customer relationship management (CRM), and more. Each has powerful features designed to streamline your business processes. Which software type interests you?";
+        return "packet_360 IT provides several types of software solutions, including enterprise resource planning (ERP), customer relationship management (CRM), and more. Each has powerful features designed to streamline your business processes. Which software type interests you?";
     }
 
     private function servicesInfo()

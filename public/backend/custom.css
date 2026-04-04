@@ -1,4 +1,3 @@
-
 #app {
     margin-left: 250px;
 }
@@ -150,22 +149,27 @@ fa-edit {
     max-height: 60vh;
     overflow-y: auto;
 }
-.btn-edit{
+
+.btn-edit {
     color: #f0eeee !important;
-        background: #588157 !important;
+    background: #588157 !important;
 }
-#btn-close{
-    background-image: url("{{ asset('img/demo/Ambala-it-location-map.jpg') }}") !important;
+
+#btn-close {
+    background-image: url("{{ asset('img/demo/packet_360-it-location-map.jpg') }}") !important;
 
 
 }
+
 .content-wrapper {
     background: #fff;
     height: 100%;
 }
+
 .content-wrapper {
     background-color: #fff !important;
 }
+
 .main-header.navbar {
     position: fixed;
     width: 100%;
@@ -329,58 +333,58 @@ body:not(.layout-fixed) .main-sidebar {
     z-index: 1050;
 }
 
-    .card-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        width: 100%;
-    }
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
 
-    .modal-backdrop {
-        position: relative;
-    }
+.modal-backdrop {
+    position: relative;
+}
 
-    .pagination {
-        justify-content: center;
-    }
+.pagination {
+    justify-content: center;
+}
 
-    .text-truncate {
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
+.text-truncate {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
 
-    .modal-body .text-wrap {
-        white-space: pre-wrap;
-        word-wrap: break-word;
-    }
+.modal-body .text-wrap {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
 
-    .table-responsive {
-        overflow-x: auto;
-    }
+.table-responsive {
+    overflow-x: auto;
+}
 
-    .modal-content,
-    .btn,
-    .alert {
-        border-radius: 0.5rem;
-    }
+.modal-content,
+.btn,
+.alert {
+    border-radius: 0.5rem;
+}
 
-    .btn:focus {
-        box-shadow: none;
-    }
+.btn:focus {
+    box-shadow: none;
+}
 
-    .modal-dialog {
-        max-width: 500px;
-        margin: 1.75rem auto;
-    }
+.modal-dialog {
+    max-width: 500px;
+    margin: 1.75rem auto;
+}
 
-    .modal-body {
-        max-height: 60vh;
-        overflow-y: auto;
-    }
+.modal-body {
+    max-height: 60vh;
+    overflow-y: auto;
+}
 
 
-    .bg-contact {
-        color: #f0eeee !important;
-        background: white;
-    }
+.bg-contact {
+    color: #f0eeee !important;
+    background: white;
+}

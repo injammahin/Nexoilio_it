@@ -10,7 +10,7 @@
                 alt="about Banner" class="img-fluid">
             <div class="banner-overlay">
                 <div class="banner-text">
-                    <h1>Welcome to Ambala IT</h1>
+                    <h1>Welcome to packet_360 IT</h1>
                     <p>Innovative Solutions for a Digital World</p>
                 </div>
             </div>
@@ -18,7 +18,7 @@
     </div>
 
     <div class="about container">
-        <div class="about top ambala-section " data-aos="fade-up" data-aos-duration="1000">
+        <div class="about top packet_360-section " data-aos="fade-up" data-aos-duration="1000">
             <div>
                 <div class="row align-items-center">
         
@@ -26,7 +26,7 @@
                     <div class="col-lg-6 col-md-12 font">
                         <div>
                             <div class="wow fadeInUp" data-wow-delay=".1s">
-                                {{-- <span class="custom_heading">About Ambala IT</span> --}}
+                                {{-- <span class="custom_heading">About packet_360 IT</span> --}}
                             </div>
                             <h3 class="rp_heading text-nowrap" style="text-align: left !important;">Why Choose us</h3>
                             <!-- Check if 'about_text' is available -->
@@ -35,8 +35,8 @@
                                     {!! $aboutContent->about_text !!}
                                 </div>
                             @else
-                                <div class="ambala_paragraph">
-                                    <p class="ambala_paragraph mb-4">
+                                <div class="packet_360_paragraph">
+                                    <p class="packet_360_paragraph mb-4">
                                         No content available at the moment.
                                     </p>
                                 </div>
@@ -45,58 +45,24 @@
                     </div>
         
                     <!-- Image Column -->
-                    <div class="image-column col-md-6 col-sm-12">
-                        <div class="inner-column parallax-image">
-                            <div class="image">
-                                <img src="{{ asset('/img/home/Untitled design (2).png') }}" alt="About Us Image" class="about-img spinning-image">
-                            </div>
-                        </div>
-                    </div>
+                   <div class="col-lg-6 text-end pb-3 pb-lg-0 wow fadeInRight order-1 order-lg-2">
+    @if(!empty($aboutContent) && !empty($aboutContent->about_image))
+        <img src="{{ asset('uploads/about/' . $aboutContent->about_image) }}"
+             alt="About Image"
+             class="img-fluid rounded vision-mission-img ">
+    @else
+        <img src="{{ asset('/img/placeholder/Placeholder image.webp') }}"
+             alt="Placeholder Image"
+             class="img-fluid rounded vision-mission-img ">
+    @endif
+</div>
                  
                 </div>
             </div>
         </div>
-        <script>
-            document.addEventListener('DOMContentLoaded', function () {
-           const observerOptions = {
-               threshold: 0.1
-           };
-       
-           const fadeInObserver = new IntersectionObserver((entries) => {
-               entries.forEach(entry => {
-                   if (entry.isIntersecting) {
-                       entry.target.classList.add('visible');
-                   } else {
-                       entry.target.classList.remove('visible');
-                   }
-               });
-           }, observerOptions);
-       
-           const contentColumn = document.querySelector('.fade-in-left');
-           const imageColumn = document.querySelector('.parallax-image');
-       
-           if (contentColumn) {
-               fadeInObserver.observe(contentColumn);
-           }
-       
-           if (imageColumn) {
-               fadeInObserver.observe(imageColumn);
-           }
-       
-           // Parallax effect for the image
-           window.addEventListener('scroll', function () {
-               const scrollY = window.scrollY || window.pageYOffset;
-               const image = document.querySelector('.parallax-image img');
-       
-               if (image) {
-                   const parallaxFactor = 0.1; // Adjust this to make the effect stronger or weaker.
-                   image.style.transform = `translateY(${scrollY * parallaxFactor}px)`;
-               }
-           });
-           });
-        </script>
 
-        <div class="about ambala-section" data-aos="fade-down" data-aos-duration="1000">
+
+        <div class="about packet_360-section" data-aos="fade-down" data-aos-duration="1000">
             <div class="container">
                 <div class="row  center text-center">
                     <!-- Tech Partners -->
@@ -104,19 +70,19 @@
                         <div class="icon mb-3">
                             <i class="fas fa-handshake fa-3x"></i>
                         </div>
-                        <h3 class="ambala_heading mb-0">
+                        <h3 class="packet_360_heading mb-0">
                             <span class="countup">{{ $statistics['Tech Partners']->value ?? 0 }}</span>+
                         </h3>
-                        <p class="center ambala_padding">Tech Partners</p>
+                        <p class="center packet_360_padding">Tech Partners</p>
                     </div>
                     <!-- Second Item -->
                     <div class="col-md-4 col-lg-2 mb-4 wow fadeInUp" data-wow-delay=".4s">
                         <div class="icon mb-3">
                             <i class="fas fa-clock fa-3x "></i>
                         </div>
-                        <h3 class="ambala_heading mb-0 h1"><span
+                        <h3 class="packet_360_heading mb-0 h1"><span
                                 class="countup">{{ \Carbon\Carbon::now()->year - 2016 }}</span>+</h3>
-                        <p class="center ambala_padding">Years of Experience</p>
+                        <p class="center packet_360_padding">Years of Experience</p>
                     </div>
 
                     <!-- Countries Served -->
@@ -124,10 +90,10 @@
                         <div class="icon mb-3">
                             <i class="fas fa-globe fa-3x"></i>
                         </div>
-                        <h3 class="ambala_heading mb-0 h1">
+                        <h3 class="packet_360_heading mb-0 h1">
                             <span class="countup">{{ $statistics['Countries Served']->value ?? 0 }}</span>+
                         </h3>
-                        <p class="center ambala_padding">Countries Served</p>
+                        <p class="center packet_360_padding">Countries Served</p>
                     </div>
 
                     <!-- IT Professionals -->
@@ -135,10 +101,10 @@
                         <div class="icon mb-3">
                             <i class="fas fa-user-tie fa-3x"></i>
                         </div>
-                        <h3 class="ambala_heading mb-0 h1">
+                        <h3 class="packet_360_heading mb-0 h1">
                             <span class="countup">{{ $statistics['IT Professionals']->value ?? 0 }}</span>+
                         </h3>
-                        <p class="center ambala_padding">IT Professionals</p>
+                        <p class="center packet_360_padding">IT Professionals</p>
                     </div> --}}
 
                     <!-- Projects Completed -->
@@ -146,27 +112,27 @@
                         <div class="icon mb-3">
                             <i class="fas fa-check-circle fa-3x"></i>
                         </div>
-                        <h3 class="ambala_heading mb-0 h1">
+                        <h3 class="packet_360_heading mb-0 h1">
                             <span class="countup">{{ $statistics['Projects Completed']->value ?? 0 }}</span>%
                         </h3>
-                        <p class="center ambala_padding">Projects Completed</p>
+                        <p class="center packet_360_padding">Projects Completed</p>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="about  ambala-section " data-aos="fade-left" data-aos-duration="1000">
+        <div class="about  packet_360-section " data-aos="fade-left" data-aos-duration="1000">
             @if (isset($aboutContent) && $aboutContent->vision_text)
                 <div class="row align-items-center d-flex align-items-start">
                     <div class="col-lg-6 text-start wow fadeInLeft">
                         <img src="{{ $aboutContent->vision_image ? asset('uploads/about/' . $aboutContent->vision_image) : asset('/img/placeholder/Placeholder image.webp') }}"
-                            alt="Vision Image" class="img-fluid vision-mission-img rounded shadow">
+                            alt="Vision Image" class="img-fluid vision-mission-img rounded ">
                     </div>
                     <div class="col-lg-6 wow fadeInRight mt-5">
                         <div class="ps-sm-4 ps-xl-5">
                             <h3 class=" text-start rp_heading" style="text-align: left !important;">Our Vision</h3>
-                            <div class="ambala_paragraph font">
-                                <p class="ambala_paragraph mb-4 ">
+                            <div class="packet_360_paragraph font">
+                                <p class="packet_360_paragraph mb-4 ">
                                     {!! $aboutContent->vision_text !!}
 
                             </div>
@@ -179,8 +145,8 @@
                     <div class="col-lg-6 wow fadeInLeft order-2 order-lg-1">
                         <div>
                             <h3 class=" text-start rp_heading" style="text-align: left !important;" >Our Mission</h3>
-                            <div class="ambala_paragraph font ">
-                                <p class="ambala_paragraph mb-4 ">
+                            <div class="packet_360_paragraph font ">
+                                <p class="packet_360_paragraph mb-4 ">
                                     {!! $aboutContent->mission_text !!}
 
                             </div>
@@ -189,7 +155,7 @@
 
                     <div class="col-lg-6 text-end pb-3 pb-lg-0 wow fadeInRight order-1 order-lg-2">
                         <img src="{{ $aboutContent->mission_image ? asset('uploads/about/' . $aboutContent->mission_image) : asset('/img/placeholder/Placeholder image.webp') }}"
-                            alt="Mission Image" class="img-fluid rounded vision-mission-img shadow">
+                            alt="Mission Image" class="img-fluid rounded vision-mission-img ">
                     </div>
                 </div>
             @endif
@@ -208,7 +174,7 @@
                 color: #4CAF50; /* Green heading */
             }
     
-            .ambala_sub_heading {
+            .packet_360_sub_heading {
                 font-size: 1.1rem;
                 color: #666;
                 margin-bottom: 2rem;
@@ -296,11 +262,11 @@
                 opacity: 1;
             }
     </style> 
-    <div class="about ambala-section " data-aos="fade-right" data-aos-duration="1000">
+    <div class="about packet_360-section " data-aos="fade-right" data-aos-duration="1000">
         <div class="container">
             <div class="text-center mb-5">
                 <h3 class="rp_heading">Testimonials from Our Respected Clients</h3>
-                <p class="ambala_sub_heading">Trusted by leading brands, we deliver exceptional software solutions that drive results.</p>
+                <p class="packet_360_sub_heading">Trusted by leading brands, we deliver exceptional software solutions that drive results.</p>
             </div>
             <div class="unique-testimonial-carousel owl-carousel owl-theme">
                 @foreach ($reviews as $review)

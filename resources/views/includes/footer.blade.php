@@ -17,7 +17,7 @@
             <div class="col-lg-4 col-md-6">
                 <h4 class="mb-3">Quick Contact</h4>
                 <p><strong>Phone:</strong><br>+880 1978675507</p>
-                <p><strong>Email:</strong><br>Nexolioit@gmail.com</p>
+                <p><strong>Email:</strong><br>packet_360it@gmail.com</p>
             </div>
 
             <!-- Address -->
@@ -47,10 +47,14 @@
             </div>
         </div>
     </div>
+    <!-- Floating Box Decoration -->
+    <div class="footer-floating-box">
+        <img src="{{ asset('/img/GMR_carousel-2_0003_4-Picsart-BackgroundRemover.webp') }}" alt="Packaging Box">
+    </div>
 
     <!-- Copyright Section -->
     <div class="copyright d-flex justify-content-center text-center center mt-4 text-white">
-        <p>© 2021 All rights reserved by Rupgonj Scientifics. Designed & Developed by <span
+        <p>© 2021 All rights reserved by packet_360 Scientifics. Designed & Developed by <span
                 style="color: #FF4081 !important;">WebArc Bangladesh Limited</span>.</p>
     </div>
 </section>
@@ -59,7 +63,7 @@
 <style>
     /* Main Footer Styling */
     #footer {
-        background-color: #0b3357 !important;
+        background: linear-gradient(160deg, #af5844 0%, #2b0f0a 100%) !important;
         /* Dark Blue */
         color: #ffffff !important;
         padding-top: 2rem;
@@ -145,8 +149,59 @@
 
     /* Copyright Section */
     .copyright {
-        background-color: #001b36 !important;
+        background: linear-gradient(160deg, #af5844 0%, #2b0f0a 100%) !important;
         padding: 10px 0 !important;
         font-size: 0.85rem !important;
+    }
+
+    /* FLOATING BOX DECORATION */
+    .footer-floating-box {
+        position: absolute;
+        bottom: 80px;
+        right: 40px;
+        z-index: 2;
+        pointer-events: none;
+        /* decorative only */
+    }
+
+    .footer-floating-box img {
+        width: 180px;
+        max-width: 100%;
+        filter: drop-shadow(0 25px 40px rgba(0, 0, 0, 0.35));
+        animation: footerFloat 6s ease-in-out infinite;
+    }
+
+    /* FLOAT ANIMATION */
+    @keyframes footerFloat {
+        0% {
+            transform: translateY(0) rotate(-2deg);
+        }
+
+        50% {
+            transform: translateY(-14px) rotate(2deg);
+        }
+
+        100% {
+            transform: translateY(0) rotate(-2deg);
+        }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 992px) {
+        .footer-floating-box {
+            right: 20px;
+            bottom: 100px;
+        }
+
+        .footer-floating-box img {
+            width: 130px;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .footer-floating-box {
+            display: none;
+            /* hide on very small screens */
+        }
     }
 </style>

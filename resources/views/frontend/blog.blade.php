@@ -9,7 +9,7 @@
                 alt="Article Banner" class="img-fluid">
             <div class="banner-overlay">
                 <div class="banner-text">
-                    <h1>Welcome to Ambala IT</h1>
+                    <h1>Welcome to packet_360 IT</h1>
                     <p>Innovative Solutions for a Digital World</p>
                 </div>
             </div>

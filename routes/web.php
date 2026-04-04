@@ -168,7 +168,7 @@ Route::get('/services/digital-marketing-agency', [PageController::class, 'showDi
     Route::get('/blogs/{blog:slug}', [PageController::class, 'showBlog'])->name('blogs.show');
     Route::post('/blogs/{blog}/comment', [PageController::class, 'storeComment'])->name('blogs.comment');
 
-    Route::get('/main-products', [MainProductController::class, 'showMainProducts'])->name('main_products.index');
+// Route::resource('main_products', MainProductController::class)->except(['show']);
 
     // Show sub-products under a specific main product
     Route::get('/main-products/{main_product}', [MainProductController::class, 'showSubProducts'])
@@ -303,7 +303,6 @@ Route::delete('/faq/delete', [CareerContentController::class, 'deleteFaq'])->nam
     // Route::get('/job', [PageController::class, 'job'])->name('job');
 
     // Generic route for other backend pages
-    Route::get('/{page}', [PageController::class, 'show'])->name('page');
 
     // Contact management in the backend
     Route::get('/backend/contact', [ContactController::class, 'index'])->name('backend.contacts');

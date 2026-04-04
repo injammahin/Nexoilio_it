@@ -5,8 +5,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Rupgonj Scientific | @yield('title')</title>
-    <link rel="shortcut icon" href="{{ asset('/img/logos/rupgonj-fav-icon.svg') }}" alt="rupgonj scientific fav icon" />
+    <title>packet_360 Scientific | @yield('title')</title>
+    <link rel="shortcut icon" href="{{ asset('/img/logos/packet_360it_icon.png') }}"
+        alt="packet_360 scientific fav icon" />
     <link rel="stylesheet" href="{{ asset('css/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/flickity.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/animate.min.css') }}">
@@ -74,10 +75,10 @@
     </main>
     <a href="#!" class="scroll-to-top"><i class="fas fa-angle-up" aria-hidden="true"></i></a>
     <script>
-        document.addEventListener("DOMContentLoaded", function() {
+        document.addEventListener("DOMContentLoaded", function () {
             const scrollToTopButton = document.querySelector('.scroll-to-top');
 
-            window.addEventListener('scroll', function() {
+            window.addEventListener('scroll', function () {
                 if (window.scrollY > 300) {
                     scrollToTopButton.style.display = 'block';
                 } else {
@@ -85,7 +86,7 @@
                 }
             });
 
-            scrollToTopButton.addEventListener('click', function() {
+            scrollToTopButton.addEventListener('click', function () {
                 window.scrollTo({
                     top: 0,
                     behavior: 'smooth'
@@ -124,7 +125,7 @@
                 });
             }
         });
-        $(document).ready(function() {
+        $(document).ready(function () {
             $('.summernote').summernote({
                 height: 200,
                 minHeight: null,
@@ -132,11 +133,11 @@
                 focus: true
             });
 
-            $('#productForm').on('submit', function(event) {
+            $('#productForm').on('submit', function (event) {
                 let isValid = true;
                 const validImageTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
 
-                $('#productForm').find('input[type="file"][accept="image/*"]').each(function() {
+                $('#productForm').find('input[type="file"][accept="image/*"]').each(function () {
                     const file = this.files[0];
                     if (file && !validImageTypes.includes(file.type)) {
                         isValid = false;
@@ -152,13 +153,13 @@
             });
 
 
-            $('#productForm').on('reset', function() {
+            $('#productForm').on('reset', function () {
                 $(this).find('input[type="file"]').val('');
                 $(this).find('textarea').val('');
             });
         });
     </script>
-    
+
 
 
     @yield('scripts')

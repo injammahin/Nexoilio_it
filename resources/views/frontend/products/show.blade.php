@@ -7,7 +7,7 @@
     .product-details{
         box-shadow: none;
     }
-    .ambala_heading{
+    .packet_360_heading{
         padding-bottom: 0px;
     }
     .product-details * {
@@ -16,7 +16,7 @@
 </style>
     <div class="banner-section">
         <div class="product-banner-wrapper">
-            <div id="logo-container" class="logo-container">
+            {{-- <div id="logo-container" class="logo-container">
                 @if ($new_product->logo && file_exists(public_path('media/new_product/logos/' . $new_product->logo)))
                     <img src="{{ asset('media/new_product/logos/' . $new_product->logo) }}" alt="Product Logo"
                         id="product-logo" class="img-fluid" />
@@ -24,7 +24,7 @@
                     <img src="{{ asset('media/default-logo.png') }}" alt="Default Logo" id="product-logo"
                         class="img-fluid product-banner" />
                 @endif
-            </div>
+            </div> --}}
 
             @if ($new_product->image && file_exists(public_path('media/new_product/images/' . $new_product->image)))
                 <img src="{{ asset('media/new_product/images/' . $new_product->image) }}" alt="Product Image"
@@ -36,7 +36,7 @@
 
             <div class="banner-overlay">
                 <div class="banner-text">
-                    <h3 class="ambala_heading">{{ $new_product->name }}</h3>
+                    <h3 class="packet_360_heading">{{ $new_product->name }}</h3>
                     <p>{!! $new_product->description !!}</p>
                 </div>
             </div>
@@ -44,14 +44,14 @@
     </div>
 
     <section class="container">
-        <div class="product  ambala-section ">
+        <div class="product  packet_360-section ">
             <div class=" custom-container d-flex align-items-start">
                 <div class="row">
                     <!-- Product Details -->
                     <div class="col-md-6">
                         <div class="product-details">
-                            <h3 class="ambala_heading text-center" id="product-title">{{ $new_product->name }}</h3>
-                            <p class="ambala_paragraph text-start" id="product-description">{!! $new_product->description !!}</p>
+                            <h3 class="packet_360_heading text-center" id="product-title">{{ $new_product->name }}</h3>
+                            <p class="packet_360_paragraph text-start" id="product-description">{!! $new_product->description !!}</p>
                         </div>
                     </div>
                     <div class="col-md-6">
@@ -113,7 +113,7 @@
                                                     <!-- Module Description -->
                                                     <div class="module-description"
                                                         id="moduleDescription{{ $module->id }}">
-                                                        <p class="ambala_paragraph"> {!! $module->description !!}</p>
+                                                        <p class="packet_360_paragraph"> {!! $module->description !!}</p>
                                                     </div>
 
                                                     @if (substr_count(strip_tags($module->description), "\n") > 11 || strlen(strip_tags($module->description)) > 600)
@@ -137,7 +137,7 @@
                                                                     data-bs-dismiss="modal" aria-label="Close"></button>
                                                             </div>
                                                             <div class="modal-body">
-                                                                <p class="ambala_paragraph"> {!! $module->description !!}</p>
+                                                                <p class="packet_360_paragraph"> {!! $module->description !!}</p>
                                                             </div>
                                                             <div class="modal-footer">
                                                                 <button type="button" class="btn btn-secondary"
@@ -187,7 +187,7 @@
                 <div class="faq-video-container d-flex align-items-start">
                     <!-- FAQ Section -->
                     <div class="faq-section col-md-6">
-                        <h3 class="ambala_heading pt-2 pb-3">FAQ</h3>
+                        <h3 class="packet_360_heading pt-2 pb-3">FAQ</h3>
                         <div class="accordion" id="faqAccordion">
                             @foreach ($new_product->faqs as $index => $faq)
                                 <div class="accordion-item">
@@ -209,33 +209,7 @@
                         </div>
                     </div>
 
-                    <!-- Video Section -->
-                    <div class="video-section col-md-6">
-                        <h3 class="ambala_heading pt-3 pb-3">Video</h3>
-                        <div class="embed-responsive embed-responsive-16by9">
-                            @if ($new_product->video_url)
-                                <iframe class="embed-responsive-item" src="{{ $new_product->video_url }}"
-                                    allowfullscreen></iframe>
-                            @else
-                                <p>No video available for this product.</p>
-                            @endif
-                        </div>
-
-                        <!-- Brochure Download Section -->
-                        <div class="download-section mt-2 p-4 text-center">
-                            <h4 class="card-title">Download Brochure</h4>
-                            @if ($new_product->brochure && file_exists(public_path('media/new_product/brochures/' . $new_product->brochure)))
-                                <div class="text-center pt-3">
-                                    <a href="{{ asset('media/new_product/brochures/' . $new_product->brochure) }}"
-                                        class="butn btn-danger read_more pt-3" download>
-                                        <i class="fas fa-file-pdf"></i> Download PDF
-                                    </a>
-                                </div>
-                            @else
-                                <p class="text-center">No brochure available for this product.</p>
-                            @endif
-                        </div>
-                    </div>
+                   
                 </div>
             </div>
 

@@ -1,441 +1,267 @@
+@php
+    $isHome = request()->routeIs('frontend.home');
+@endphp
+
+<header id="siteHeader" class="header {{ $isHome ? 'header--transparent' : 'header--scrolled' }}">
+
+    <nav class="nav">
+        <!-- Logo -->
+        <a href="{{ url('/') }}" class="logo">
+            <img src="{{ asset($siteLogo) }}" alt="Logo">
+        </a>
+
+        <!-- Desktop Menu -->
+        <ul class="nav-menu">
+            <li><a href="{{ route('frontend.home') }}">Home</a></li>
+            <li><a href="{{ route('frontend.about') }}">Why Us</a></li>
+
+            <li class="has-dropdown">
+                <a href="#">Services</a>
+                <ul class="dropdown">
+                    @foreach ($mainProducts as $mainProduct)
+                        <li>
+                            <a href="{{ route('frontend.main_products.show', $mainProduct->id) }}">
+                                {{ $mainProduct->name }}
+                            </a>
+                        </li>
+                    @endforeach
+                </ul>
+            </li>
+            <li><a href="{{ route('frontend.gallery') }}">Product Gallery</a></li>
+            <li><a href="{{ route('frontend.blog') }}">Article</a></li>
+            <li><a href="{{ route('frontend.career') }}">Career</a></li>
+            <li><a href="{{ route('frontend.contract_us') }}">Contact</a></li>
+        </ul>
+
+        <!-- Hamburger -->
+        <div class="hamburger" id="menuToggle">
+            <span></span><span></span><span></span>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+            <div class="mobile-close" id="menuClose">&times;</div>
+
+            <a href="{{ route('frontend.home') }}">Home</a>
+            <a href="{{ route('frontend.about') }}">Why Us</a>
+
+            <details>
+                <summary>Services</summary>
+                @foreach ($mainProducts as $mainProduct)
+                    <a href="{{ route('frontend.main_products.show', $mainProduct->id) }}">
+                        {{ $mainProduct->name }}
+                    </a>
+                @endforeach
+            </details>
+            <a href="{{ route('frontend.gallery') }}">Product Gallery</a>
+            <a href="{{ route('frontend.blog') }}">Article</a>
+            <a href="{{ route('frontend.career') }}">Career</a>
+            <a href="{{ route('frontend.contract_us') }}">Contact</a>
+        </div>
+    </nav>
+
+
+</header>
 <style>
-    /* General Styling */
-    body {
-        margin: 0;
-        padding: 0;
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        overflow-x: hidden;
-        transition: all 0.3s ease;
+    :root {
+        --orange: #C75A1C;
+        --black: #0E0E0E;
+        --white: #fff;
     }
 
-    .custom-transparent-header {
-        position: relative;
-        background-color: transparent;
-        z-index: 1000;
-        transition: all 0.3s ease;
-    }
-
-    .custom-fixed-header {
+    /* HEADER */
+    .header {
         position: fixed;
         top: 0;
         width: 100%;
-        background-color: white;
-        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
         z-index: 1000;
-        transition: all 0.3s ease;
+        transition: all 0.4s ease;
     }
 
-    .custom-navbar {
+    .header--transparent {
+        background: transparent;
+    }
+
+    .header--scrolled {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    /* NAV */
+    .nav {
+        max-width: 1400px;
+        margin: auto;
+        padding: 22px 32px;
         display: flex;
+        align-items: center;
         justify-content: space-between;
-        align-items: center;
-        padding: 20px 20px;
-        transition: padding 0.3s ease;
     }
 
-    .custom-logo-container {
+    /* LOGO */
+    .logo img {
+        height: 115px;
+        transition: all 0.4s ease;
+        filter: drop-shadow(1px 4px 1px black);
+    }
+
+    .header--scrolled .logo img {
+        filter: none;
+        height: 46px;
+    }
+
+    /* MENU */
+    .nav-menu {
         display: flex;
-        align-items: center;
-    }
-
-    .custom-nav {
-        display: flex;
-        gap: 20px;
-    }
-
-    .custom-nav>li {
-        position: relative;
+        gap: 28px;
         list-style: none;
     }
 
-
-    .custom-nav a {
+    .nav-menu a {
         position: relative;
-        display: inline-block;
+        color: white !important;
         text-decoration: none;
-        color: #454b5c !important;
-        padding: 10px 15px;
-        font-weight: 500;
-        transition: color 0.3s ease;
+        padding: 8px 14px;
+        transition: all 0.3s ease;
     }
 
-    .custom-nav a::after {
+    .header--scrolled .nav-menu a {
+        color: var(--black) !important;
+    }
+
+    /* Hover underline */
+    .nav-menu a::after {
         content: "";
         position: absolute;
-        left: 0;
-        bottom: 0;
+        bottom: -4px;
+        left: 50%;
         width: 0;
         height: 2px;
-        background-color: #28a745;
-        /* Change color as needed */
-        transition: width 0.5s ease;
+        background: var(--orange);
+        transition: all 0.3s ease;
     }
 
-    .custom-nav a:hover::after {
+    .nav-menu a:hover::after {
         width: 100%;
-    }
-
-
-
-    .custom-nav a:hover {
-        color: #28a745;
-    }
-
-    /* Dropdown Menu Styles */
-    .dropdown-menu {
-        display: none;
-        position: absolute;
-        top: 100%;
         left: 0;
-        background-color: white;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Dropdown */
+    .has-dropdown {
+        position: relative;
+    }
+
+    .dropdown {
+        position: absolute;
+        top: 120%;
+        left: 0;
+        background: white;
+        border-radius: 12px;
         padding: 10px 0;
-        margin: 0;
-        border-radius: 4px;
-        z-index: 999;
         opacity: 0;
         transform: translateY(10px);
-        transition: opacity 0.3s, transform 0.3s;
+        pointer-events: none;
+        transition: all 0.3s ease;
     }
 
-    .custom-nav li:hover .dropdown-menu {
-        display: block;
+    .has-dropdown:hover .dropdown {
         opacity: 1;
         transform: translateY(0);
+        pointer-events: auto;
     }
 
-    .custom-nav li ul li {
-        width: 200px;
+    .dropdown a {
+        color: var(--black);
+        padding: 10px 22px;
+        display: block;
     }
 
-    .custom-nav li ul a {
-        padding: 10px 15px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        color: #004080;
-        font-size: 14px;
-        white-space: nowrap;
-    }
-
-    .custom-nav li ul a:hover {
-        background-color: #f0f0f0;
-        color: #28a745;
-    }
-
-    /* Arrow Icons */
-    .arrow-icon {
-        font-size: 12px;
-        margin-left: 5px;
-        transition: transform 0.3s ease;
-    }
-
-    .dropdown-open .arrow-icon {
-        transform: rotate(180deg);
-    }
-
-    .custom-search-cart-container {
-        display: flex;
-        align-items: center;
-    }
-
-    .custom-search-input {
-        border: 1px solid #ccc;
-        padding: 8px 15px;
-        border-radius: 4px 0 0 4px;
-        outline: none;
-    }
-
-    .custom-search-button {
-        border-radius: 0 4px 4px 0;
-        padding: 8px 15px;
-        background-color: green;
-        color: white;
-        border: none;
-        cursor: pointer;
-        transition: background-color 0.3s;
-    }
-
-    .custom-search-button:hover {
-        background-color: #1f7a36;
-    }
-
-    /* Sidebar Styling */
-    .sidebar {
-        height: 100%;
-        width: 0;
-        position: fixed;
-        top: 0;
-        left: 0;
-        background-color: #004080;
-        overflow-x: hidden;
-        transition: 0.4s ease;
-        padding-top: 60px;
-        z-index: 1100;
-        display: flex;
+    /* HAMBURGER */
+    .hamburger {
+        display: none;
         flex-direction: column;
-        gap: 10px;
+        gap: 6px;
+        cursor: pointer;
     }
 
-    .sidebar a {
-        padding: 2px 27px;
-        text-decoration: none;
-        font-size: 18px;
+    .hamburger span {
+        width: 26px;
+        height: 2px;
+        background: white;
+    }
+
+    .header--scrolled .hamburger span {
+        background: var(--black);
+    }
+
+    /* MOBILE MENU */
+    .mobile-menu {
+        position: fixed;
+        inset: 0;
+        background: var(--black);
         color: white;
-        font-weight: bold;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        transition: 0.3s ease;
+        transform: translateX(100%);
+        transition: transform 0.5s ease;
+        padding: 80px 30px;
+        z-index: 999;
     }
 
-    .sidebar a:hover {
-        background-color: #575757;
-        padding-left: 30px;
+    .mobile-menu.open {
+        transform: translateX(0);
     }
 
-    .sidebar-close {
+    .mobile-menu a {
+        display: block;
+        font-size: 22px;
+        margin-bottom: 20px;
+        color: white;
+        text-decoration: none;
+    }
+
+    .mobile-close {
         position: absolute;
         top: 20px;
         right: 25px;
-        font-size: 30px;
+        font-size: 32px;
         cursor: pointer;
-        color: white;
     }
 
-    .sidebar-search {
-        padding: 10px 25px;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    .sidebar-search input {
-        padding: 10px;
-        border: none;
-        border-radius: 4px;
-        font-size: 16px;
-    }
-
-    .sidebar-search button {
-        padding: 10px;
-        border: none;
-        background-color: green;
-        color: white;
-        border-radius: 4px;
-        font-size: 16px;
-        cursor: pointer;
-        transition: background-color 0.3s;
-    }
-
-    .sidebar-search button:hover {
-        background-color: #1f7a36;
-    }
-
-    /* Sidebar Dropdown for Mobile/Tablet */
-    .sidebar .dropdown-toggle {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-    }
-
-    .sidebar .dropdown-toggle.active .arrow-icon {
-        transform: rotate(180deg);
-    }
-
-    .sidebar .dropdown-menu {
-        display: none;
-        padding-left: 20px;
-        flex-direction: column;
-        background-color: #003060;
-    }
-
-    .sidebar .dropdown-toggle.active+.dropdown-menu {
-        display: flex;
-    }
-
-    .sidebar-footer {
-        margin-top: auto;
-        padding: 20px 25px;
-        color: white;
-        font-size: 14px;
-        text-align: center;
-    }
-
-    .social-icons {
-        display: flex;
-        justify-content: center;
-        gap: 10px;
-        margin-top: 10px;
-    }
-
-    .social-icons a {
-        color: white;
-        font-size: 24px;
-        transition: transform 0.3s;
-    }
-
-    .social-icons a:hover {
-        transform: scale(1.2);
-    }
-
-    /* Hamburger Menu */
-    .hamburger {
-        display: none;
-        cursor: pointer;
-        font-size: 24px;
-        color: #004080;
-        z-index: 1100;
-    }
-
-    /* Responsive Styles */
+    /* RESPONSIVE */
     @media (max-width: 992px) {
-
-        .custom-nav,
-        .custom-search-cart-container {
+        .nav-menu {
             display: none;
         }
 
         .hamburger {
-            display: block;
+            display: flex;
         }
     }
 </style>
-
-<div id="mySidebar" class="sidebar">
-    <a href="javascript:void(0)" class="sidebar-close" onclick="closeNav()">&times;</a>
-    <div class="sidebar-search">
-        <input type="text" placeholder="Search..." id="sidebarSearchInput">
-        <button onclick="sidebarSearch()">Search</button>
-    </div>
-    <a href="{{ route('frontend.home') }}">Home</a>
-
-    <a href="{{ route('frontend.about') }}">About US </a>
-    <div class="dropdown-toggle" onclick="toggleSidebarDropdown(this)">
-        <a href="#">Products <span class="ml-5 fas fa-arrow-icon">&darr;</span></a>
-    </div>
-    <div class="dropdown-menu">
-        @foreach ($newProducts as $product)
-            <a href="{{ route('frontend.product.details', $product->slug) }}">{{ $product->name }}</a>
-        @endforeach
-    </div>
-    <a href="{{ route('frontend.services') }}">Services</a>
-
-    <a href="{{ route('frontend.contract_us') }}">Contact US</a>
-
-    <!-- Sidebar Footer -->
-    <div class="sidebar-footer">
-        ANKOM Technology empowers food and feed analytical testing worldwide with the power of automation.
-        <div class="social-icons">
-            <a href="#"><i class="fab fa-facebook-f"></i></a>
-            <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
-            <a href="#"><i class="fab fa-linkedin-in"></i></a>
-
-        </div>
-    </div>
-</div>
-
-<!-- Header Section -->
-<header id="customHeader" class="custom-transparent-header">
-    <div class="custom-navbar-default">
-        <div class="custom-container-fluid">
-            <div class="custom-row align-items-center">
-                <div class="col-12">
-                    <div class="custom-menu-area">
-                        <nav class="custom-navbar">
-                            <!-- Hamburger Icon -->
-                            <span class="hamburger" onclick="openNav()">&#9776;</span>
-                            <!-- Logo Section -->
-                            <div class="custom-logo-container">
-                                <a href="{{ url('/') }}" class="navbar-brand">
-                                    @if ($siteLogo)
-                                        <img src="{{ asset($siteLogo) }}" alt="Site Logo" class="img-fluid logo"
-                                            style="height: 4.5rem; width: 10rem;">
-                                    @else
-                                        <span class="navbar-brand">Site Name</span>
-                                    @endif
-                                </a>
-                            </div>
-                            <!-- Navigation Links -->
-                            <ul class="custom-nav custom-fixed-nav">
-                                <li class="main"><a href="{{ route('frontend.home') }}">Home</a></li>
-                                <li class="main"><a href="{{ route('frontend.about') }}">Why Us</a></li>
-                                {{-- <li><a href="{{ route('frontend.services') }}">Services</a></li> --}}
-                                <li class="main">
-                                    <a href="javascript:void(0)" class="dropdown-toggle">Services <span
-                                            class="fas fa-arrow-down"></span></a>
-                                    <ul class="dropdown-menu">
-                                        @foreach ($mainProducts as $mainProduct)
-                                            <li>
-                                                <a href="{{ route('frontend.main_products.show', $mainProduct->id) }}">
-                                                    {{ $mainProduct->name }}
-                                                </a>
-                                            </li>
-                                        @endforeach
-                                    </ul>
-                                </li>
-                                <li class="main"><a href="{{ route('frontend.blog') }}">Article</a></li>
-
-                                <li class="main"><a href="{{ route('frontend.contract_us') }}">Contact Us</a></li>
-                            </ul>
-                            <!-- Search Bar & Cart -->
-                            {{-- <div class="custom-search-cart-container custom-search-parallax">
-                                <input type="text" class="custom-search-input" placeholder="Search...">
-                                <button class="custom-search-button">Search</button>
-                            </div> --}}
-                        </nav>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</header>
-
-<!-- JavaScript for Sidebar & Fixed Header Effect -->
 <script>
-    // Sidebar Functions
-    function openNav() {
-        document.getElementById("mySidebar").style.width = "280px";
+    const header = document.getElementById("siteHeader");
+    const isHome = {{ $isHome ? 'true' : 'false' }};
+
+    // Scroll behavior ONLY on home
+    if (isHome) {
+        window.addEventListener("scroll", () => {
+            if (window.scrollY > 60) {
+                header.classList.add("header--scrolled");
+                header.classList.remove("header--transparent");
+            } else {
+                header.classList.add("header--transparent");
+                header.classList.remove("header--scrolled");
+            }
+        });
     }
 
-    function closeNav() {
-        document.getElementById("mySidebar").style.width = "0";
-    }
+    // Mobile menu
+    const toggle = document.getElementById("menuToggle");
+    const mobileMenu = document.getElementById("mobileMenu");
+    const closeBtn = document.getElementById("menuClose");
 
-    // Toggle sidebar dropdown in mobile view
-    function toggleSidebarDropdown(element) {
-        element.classList.toggle("active");
-        element.nextElementSibling.classList.toggle("active");
-    }
+    toggle.addEventListener("click", () => {
+        mobileMenu.classList.add("open");
+    });
 
-    // Search function in sidebar
-    function sidebarSearch() {
-        const searchInput = document.getElementById("sidebarSearchInput").value;
-        alert("Searching for: " + searchInput); // Example action
-    }
-
-    // Scroll Functionality for Header
-    document.addEventListener("scroll", function () {
-        const scrollY = window.scrollY;
-        const header = document.getElementById("customHeader");
-        const navbar = document.querySelector(".custom-navbar");
-        const logo = document.querySelector(".custom-logo-parallax");
-        const searchBar = document.querySelector(".custom-search-parallax");
-
-        if (scrollY > 60) {
-            header.classList.add("custom-fixed-header");
-            navbar.style.padding = "10px 20px";
-            logo.style.transform = "translateY(0)";
-            searchBar.style.transform = "translateY(0)";
-        } else {
-            header.classList.remove("custom-fixed-header");
-            navbar.style.padding = "20px 20px";
-            logo.style.transform = "translateY(0)";
-            searchBar.style.transform = "translateY(0)";
-        }
+    closeBtn.addEventListener("click", () => {
+        mobileMenu.classList.remove("open");
     });
 </script>
-
-</body>
-
-</html>

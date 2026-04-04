@@ -4,9 +4,8 @@
 
 @section('content')
     <div class="container ">
-        <div class="row justify-content-center"
-            style="    padding-top: 85px !important;
-    padding-bottom: 50px !important;">
+        <div class="row justify-content-center" style="    padding-top: 85px !important;
+            padding-bottom: 50px !important;">
             <div class="col-lg-8 col-md-10">
                 <div class="card shadow-lg border-0">
                     <div class="card-body p-5">
@@ -16,7 +15,8 @@
 
                         <section class="mb-5">
                             <h4 class="mb-3">Introduction</h4>
-                            <p>At Ambala IT ("we," "our," "us"), we are committed to protecting your privacy. This Privacy
+                            <p>At packet_360 IT ("we," "our," "us"), we are committed to protecting your privacy. This
+                                Privacy
                                 Policy explains how we collect, use, disclose, and safeguard your information when you use
                                 our website, mobile applications, and any related services (collectively, the "Services").
                                 Please read this Privacy Policy carefully. If you do not agree with the terms of this
@@ -114,11 +114,11 @@
                                 To resolve a complaint regarding the Privacy & Policy
                             </p>
                             <p>
-                                Ambala IT <br>
+                                packet_360 IT <br>
                                 House-67, Block-Ka, Piciculture Housing Society, Shyamoli <br>
                                 Dhaka-1207, Bangladesh <br>
                                 Phone: 01708408686 <br>
-                                Email: <a href="mailto:contact@ambalait.com">contact@ambalait.com</a>
+                                Email: <a href="mailto:contact@packet_360it.com">contact@packet_360it.com</a>
                             </p>
                         </section>
 

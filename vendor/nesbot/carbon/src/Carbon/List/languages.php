@@ -945,8 +945,8 @@ return [
         'nativeName' => 'Konkani',
     ],
     'ksb' => [
-        'isoName' => 'Shambala',
-        'nativeName' => 'Shambala',
+        'isoName' => 'Shpacket_360',
+        'nativeName' => 'Shpacket_360',
     ],
     'ksf' => [
         'isoName' => 'Bafia',

@@ -7,8 +7,9 @@
         <div class="row justify-content-center align-items-center vh-100">
             <div class="col-md-4">
                 <div class="card shadow-lg border-0 rounded-lg">
-                    <div class="card-header text-center bg-gradient-primary text-white py-4">
-                        <h4 class="mb-0">Admin Login</h4>
+                    <div class="login-header text-center mb-1 mt-4">
+                        <h3 class="fw-bold">🔑 Admin Login</h3>
+                        <p class="text-muted mb-0">Welcome back! Please sign in to continue.</p>
                     </div>
                     <div class="card-body p-4">
                         @if (session('error'))
@@ -37,7 +38,8 @@
                                 @endif
                             </div>
 
-                            <button type="submit" class="btn btn-gradient-primary btn-danger w-100 py-2">Login</button>
+                            <button type="submit"
+                                class="btn btn-gradient-primary btn-success butn w-100 py-2">Login</button>
                         </form>
                     </div>
                 </div>
